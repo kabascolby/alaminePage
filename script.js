@@ -1,5 +1,5 @@
 // Set the date we're counting down to (Change this to your launch date)
-const launchDate = new Date("Dec 31, 2026 00:00:00").getTime();
+const launchDate = new Date("Feb 28, 2026 00:00:00").getTime();
 
 const timer = setInterval(function() {
     const now = new Date().getTime();
