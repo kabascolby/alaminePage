@@ -53,9 +53,9 @@ export const Layout: React.FC<LayoutProps> = ({
             : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5'
         }`}
       >
-        {/* Contact Top Bar inside header to prevent overlap */}
-        <div className="bg-alamine-900 text-white py-2 text-sm">
-          <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+        {/* Contact Top Bar */}
+        <div className="bg-alamine-900 text-white py-2.5 text-sm">
+          <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-2">
             <div className="flex items-center gap-6">
               <a href={`tel:${CONTACT_INFO.us.phone}`} className="flex items-center gap-2 hover:text-energy-400 transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
@@ -66,11 +66,11 @@ export const Layout: React.FC<LayoutProps> = ({
                 <span className="font-semibold">WhatsApp</span>
               </a>
             </div>
-            <span className="text-xs text-slate-300">{lang === Language.EN ? 'Response time: 2 hours during business hours' : 'Temps de réponse: 2 heures pendant les heures ouvrables'}</span>
+            <span className="text-xs text-slate-300 hidden md:block">{lang === Language.EN ? 'Response time: 2 hours during business hours' : 'Temps de réponse: 2 heures pendant les heures ouvrables'}</span>
           </div>
         </div>
 
-        <div className="container mx-auto px-6 flex justify-between items-center">
+        <div className="container mx-auto px-6 flex justify-between items-center mt-3">
           {/* Logo */}
           <div 
             className="flex items-center gap-3 cursor-pointer group" 
@@ -78,7 +78,7 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             <div className={`transition-transform duration-300 group-hover:scale-110`}>
                 <img 
-                  src={isScrolled ? '/alamine_logo_dark.svg' : '/alamine_logo.png'} 
+                  src={isScrolled ? '/alamine_logo.png' : '/alamine_logo_dark.svg'} 
                   alt="Alamine Logo" 
                   className={`h-10 w-10 object-contain`} 
                 />
@@ -145,7 +145,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
         {/* Mobile Nav Dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 shadow-xl absolute w-full left-0 top-full flex flex-col animate-fadeIn">
+          <div className="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 shadow-2xl absolute w-full left-0 top-full flex flex-col z-40 max-h-[calc(100vh-80px)] overflow-y-auto">
              {navItems.map((item) => (
               <button
                 key={item.id}
@@ -153,20 +153,22 @@ export const Layout: React.FC<LayoutProps> = ({
                   onNavigate(item.id);
                   setIsMobileMenuOpen(false);
                 }}
-                className={`text-left text-lg font-bold p-4 border-b border-gray-100 dark:border-slate-800 ${
+                className={`text-left text-base font-semibold p-5 border-b border-gray-100 dark:border-slate-800 transition-all duration-200 ${
                   currentPage === item.id
-                    ? 'bg-alamine-50 dark:bg-slate-800 text-energy-600 border-l-4 border-l-energy-500'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800'
+                    ? 'bg-gradient-to-r from-energy-50 to-transparent dark:from-slate-800 dark:to-transparent text-energy-600 dark:text-energy-400 border-l-4 border-l-energy-500'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 active:bg-gray-100 dark:active:bg-slate-700'
                 }`}
               >
                 {item.label}
               </button>
             ))}
-            <div className="flex justify-between items-center p-4 bg-gray-50 dark:bg-slate-950">
-               <LanguageSwitcher currentLang={lang} onToggle={setLang} variant="dark" />
+            <div className="flex flex-col gap-3 p-5 bg-gray-50 dark:bg-slate-950 border-t-2 border-gray-200 dark:border-slate-800">
+               <div className="flex justify-center">
+                 <LanguageSwitcher currentLang={lang} onToggle={setLang} variant="dark" />
+               </div>
                <button
                   onClick={toggleTheme}
-                  className="flex items-center space-x-2 text-sm font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 px-3 py-2 rounded-full shadow-sm"
+                  className="flex items-center justify-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 px-4 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 active:scale-95"
                 >
                   <span>{theme === Theme.LIGHT ? 'Dark Mode' : 'Light Mode'}</span>
                   {theme === Theme.LIGHT ? (
