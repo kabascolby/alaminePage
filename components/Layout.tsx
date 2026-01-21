@@ -78,9 +78,9 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             <div className={`transition-transform duration-300 group-hover:scale-110`}>
                 <img 
-                  src={isScrolled ? '/alamine_logo_dark.svg' : '/alamine_logo.svg'} 
+                  src="/alamine_logo.png" 
                   alt="Alamine Logo" 
-                  className={`h-10 w-10`} 
+                  className={`h-10 w-10 object-contain`} 
                 />
             </div>
             <span className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${isScrolled ? 'text-alamine-900 dark:text-white' : 'text-white drop-shadow-md'}`}>
@@ -191,7 +191,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
                <div className="flex items-center gap-2">
-                 <img src="/alamine_logo.svg" alt="Alamine Logo" className="h-8 w-8" />
+                 <img src="/alamine_logo.png" alt="Alamine Logo" className="h-8 w-8 object-contain" />
                  <span className="text-xl font-bold text-white">ALAMINE</span>
                </div>
                <div className="space-y-2 text-sm opacity-80 mt-4">
