@@ -78,7 +78,7 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             <div className={`transition-transform duration-300 group-hover:scale-110`}>
                 <img 
-                  src="/alamine_logo.svg" 
+                  src={isScrolled ? '/alamine_logo_dark.svg' : '/alamine_logo.svg'} 
                   alt="Alamine Logo" 
                   className={`h-10 w-10`} 
                 />
@@ -89,20 +89,21 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-10" role="navigation" aria-label="Main Navigation">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`text-sm font-bold uppercase tracking-widest relative px-1 py-2 transition-colors duration-300 group ${
+                className={`text-sm font-bold uppercase tracking-widest relative px-1 py-2 transition-colors duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-energy-500 rounded-sm ${
                   currentPage === item.id
                     ? isScrolled ? 'text-energy-600 dark:text-energy-400' : 'text-energy-400'
                     : isScrolled ? 'text-slate-600 dark:text-slate-300 hover:text-alamine-600 dark:hover:text-white' : 'text-white/90 hover:text-white'
                 }`}
+                aria-current={currentPage === item.id ? 'page' : undefined}
               >
                 {item.label}
                 {/* Underline Animation */}
-                <span className={`absolute bottom-0 left-0 h-0.5 bg-energy-500 transition-all duration-300 ease-out ${
+                <span className={`absolute -bottom-0.5 left-0 h-1 bg-energy-500 transition-all duration-300 ease-out ${
                     currentPage === item.id ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}></span>
               </button>
