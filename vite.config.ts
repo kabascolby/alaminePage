@@ -4,9 +4,9 @@ import react from '@vitejs/plugin-react';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Base must match your GitHub repository name for Project Pages
-  // Repo: https://github.com/kabascolby/alaminePage -> Base: '/alaminePage/'
-  base: '/alaminePage/', 
+  // Base is '/' for custom domain (aalamine.com)
+  // If using GitHub Project Pages, change back to: base: '/alaminePage/'
+  base: '/', 
   build: {
     outDir: 'dist',
   }
