@@ -78,7 +78,7 @@ export const Layout: React.FC<LayoutProps> = ({
           >
             <div className={`transition-transform duration-300 group-hover:scale-110`}>
                 <img 
-                  src="/alamine_logo.png" 
+                  src={isScrolled ? '/alamine_logo_dark.svg' : '/alamine_logo.png'} 
                   alt="Alamine Logo" 
                   className={`h-10 w-10 object-contain`} 
                 />
