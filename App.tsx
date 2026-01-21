@@ -82,9 +82,6 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
       {/* Pricing */}
       <Pricing lang={lang} />
 
-      {/* Team */}
-      <Team lang={lang} />
-
       {/* FAQ */}
       <FAQComponent lang={lang} />
     </div>
@@ -126,6 +123,9 @@ const AboutPage: React.FC<{ lang: Language }> = ({ lang }) => (
         </div>
       </div>
     </div>
+
+    {/* Our Team moved here */}
+    <Team lang={lang} />
   </div>
 );
 

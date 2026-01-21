@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Language, PageRoute, Theme } from '../types';
-import { TEXTS, IMAGES, ALAMINE_LOGO } from '../constants';
+import { TEXTS, IMAGES } from '../constants';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { CONTACT_INFO } from '../data';
 
@@ -45,31 +45,31 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col font-sans">
-      {/* Contact Top Bar */}
-      <div className="bg-alamine-900 text-white py-2 text-sm">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
-          <div className="flex items-center gap-6">
-            <a href={`tel:${CONTACT_INFO.us.phone}`} className="flex items-center gap-2 hover:text-energy-400 transition-colors">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-              <span className="font-semibold">{CONTACT_INFO.us.phone}</span>
-            </a>
-            <a href={`https://wa.me/${CONTACT_INFO.us.whatsapp.replace(/[^\d]/g, '')}`} className="hidden md:flex items-center gap-2 hover:text-energy-400 transition-colors" target="_blank" rel="noopener noreferrer">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.798c0 2.693.89 5.256 2.546 7.386L2.257 22.7l2.792-.898A9.875 9.875 0 0012.25 23.95c5.437 0 9.986-4.422 10.237-9.91.013-.237.019-.474.019-.711a9.868 9.868 0 00-9.747-9.81" /></svg>
-              <span className="font-semibold">WhatsApp</span>
-            </a>
-          </div>
-          <span className="text-xs text-slate-300">{lang === Language.EN ? 'Response time: 2 hours during business hours' : 'Temps de réponse: 2 heures pendant les heures ouvrables'}</span>
-        </div>
-      </div>
-
       {/* Header */}
       <header
-        className={`fixed w-full top-0 z-50 transition-all duration-500 ease-in-out ${
+        className={`fixed w-full top-0 left-0 z-50 transition-all duration-500 ease-in-out ${
           isScrolled
             ? 'bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-md border-b border-gray-100 dark:border-slate-800 py-3'
             : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5'
         }`}
       >
+        {/* Contact Top Bar inside header to prevent overlap */}
+        <div className="bg-alamine-900 text-white py-2 text-sm">
+          <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+            <div className="flex items-center gap-6">
+              <a href={`tel:${CONTACT_INFO.us.phone}`} className="flex items-center gap-2 hover:text-energy-400 transition-colors">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                <span className="font-semibold">{CONTACT_INFO.us.phone}</span>
+              </a>
+              <a href={`https://wa.me/${CONTACT_INFO.us.whatsapp.replace(/[^\d]/g, '')}`} className="hidden md:flex items-center gap-2 hover:text-energy-400 transition-colors" target="_blank" rel="noopener noreferrer">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.798c0 2.693.89 5.256 2.546 7.386L2.257 22.7l2.792-.898A9.875 9.875 0 0012.25 23.95c5.437 0 9.986-4.422 10.237-9.91.013-.237.019-.474.019-.711a9.868 9.868 0 00-9.747-9.81" /></svg>
+                <span className="font-semibold">WhatsApp</span>
+              </a>
+            </div>
+            <span className="text-xs text-slate-300">{lang === Language.EN ? 'Response time: 2 hours during business hours' : 'Temps de réponse: 2 heures pendant les heures ouvrables'}</span>
+          </div>
+        </div>
+
         <div className="container mx-auto px-6 flex justify-between items-center">
           {/* Logo */}
           <div 
@@ -77,8 +77,10 @@ export const Layout: React.FC<LayoutProps> = ({
             onClick={() => onNavigate(PageRoute.HOME)}
           >
             <div className={`transition-transform duration-300 group-hover:scale-110`}>
-                <ALAMINE_LOGO 
-                className={`h-10 w-10 transition-colors duration-300 ${isScrolled ? 'text-alamine-600 dark:text-energy-500' : 'text-white'}`} 
+                <img 
+                  src="/alamine_logo.svg" 
+                  alt="Alamine Logo" 
+                  className={`h-10 w-10`} 
                 />
             </div>
             <span className={`text-2xl font-bold tracking-tight transition-colors duration-300 ${isScrolled ? 'text-alamine-900 dark:text-white' : 'text-white drop-shadow-md'}`}>
@@ -188,7 +190,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
                <div className="flex items-center gap-2">
-                 <ALAMINE_LOGO className="h-8 w-8 text-white" />
+                 <img src="/alamine_logo.svg" alt="Alamine Logo" className="h-8 w-8" />
                  <span className="text-xl font-bold text-white">ALAMINE</span>
                </div>
                <div className="space-y-2 text-sm opacity-80 mt-4">
