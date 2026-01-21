@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Language, PageRoute, Theme } from '../types';
 import { TEXTS, IMAGES } from '../constants';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { WhatsAppWidget } from './WhatsAppWidget';
 import { CONTACT_INFO } from '../data';
 
 interface LayoutProps {
@@ -242,6 +243,9 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         </div>
       </footer>
+
+      {/* WhatsApp Chat Widget */}
+      <WhatsAppWidget lang={lang} />
     </div>
   );
 };

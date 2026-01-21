@@ -547,8 +547,8 @@ export const TEAM = {
 // Contact Info
 export const CONTACT_INFO = {
   us: {
-    phone: '+244 629 73 23 13',
-    whatsapp: '+244629732313',
+    phone: '+224 629 73 23 13',
+    whatsapp: '+224629732313',
     email: 'contact@aalamine.com',
     address: 'Silicon Valley, California',
     hours: 'Mon-Fri: 9AM-6PM PST'
