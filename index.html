@@ -5,8 +5,71 @@
     <link rel="icon" type="image/svg+xml" href="./vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Alamine | Tech, Energy, Education</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Enterprise-grade IT services, renewable energy solutions, and workplace design. Bridging Silicon Valley innovation with West African markets." />
+    <meta name="keywords" content="IT services, cloud infrastructure, cybersecurity, solar energy, workplace solutions, California, Guinea" />
+    <meta name="author" content="Alamine" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0066cc" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Alamine | Tech, Energy, Education" />
+    <meta property="og:description" content="Enterprise IT, renewable energy, and workplace solutions bridging global markets." />
+    <meta property="og:image" content="https://aalamine.com/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aalamine.com" />
+    
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Alamine",
+      "url": "https://aalamine.com",
+      "logo": "https://aalamine.com/logo.svg",
+      "description": "Technology and energy solutions provider",
+      "sameAs": [
+        "https://linkedin.com/company/alamine",
+        "https://twitter.com/alamine"
+      ],
+      "contact": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Service",
+        "telephone": "+1-650-555-0123",
+        "email": "contact@aalamine.com"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": ["US", "GN"],
+        "addressLocality": ["Silicon Valley", "Conakry"]
+      }
+    }
+    </script>
+
+    <!-- Local Business Schema for US -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Alamine (US)",
+      "image": "https://aalamine.com/us-office.jpg",
+      "description": "Technology and workplace solutions provider",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Silicon Valley",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "telephone": "+1-650-555-0123",
+      "email": "contact@aalamine.com",
+      "priceRange": "$$$",
+      "areaServed": ["US", "CA"]
+    }
+    </script>
+
 <link rel="stylesheet" href="./index.css">
-</head>
+  </head>
   <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased">
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>

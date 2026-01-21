@@ -15,24 +15,24 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ lang, onNavigate }) 
   const slides = [
     {
       image: IMAGES.hero1,
-      title: TEXTS[lang]['hero.slide1.title'],
-      subtitle: TEXTS[lang]['hero.slide1.subtitle'],
-      cta: TEXTS[lang]['nav.what_we_do'],
-      link: PageRoute.WHAT_WE_DO
+      title: lang === 'en' ? 'Reduce IT Costs by Up to 42%' : 'Réduisez les Coûts Informatiques jusqu\'à 42%',
+      subtitle: lang === 'en' ? 'Enterprise-grade IT services without the enterprise costs. Global support from Silicon Valley to Conakry.' : 'Services informatiques de classe entreprise sans les coûts d\'entreprise. Support mondial de la Silicon Valley à Conakry.',
+      cta: lang === 'en' ? 'Get Free IT Audit' : 'Obtenir un Audit IT Gratuit',
+      link: PageRoute.CONTACT
     },
     {
       image: IMAGES.hero2,
-      title: TEXTS[lang]['hero.slide2.title'],
-      subtitle: TEXTS[lang]['hero.slide2.subtitle'],
-      cta: TEXTS[lang]['nav.contact'],
+      title: lang === 'en' ? 'Go Solar, Save $50K+/Year' : 'Passez au Solaire, Économisez 50K$/An+',
+      subtitle: lang === 'en' ? 'Complete solar installations with 7-9 year ROI. We handle permits, installation, and monitoring.' : 'Installations solaires complètes avec ROI 7-9 ans. Nous gérons les permis, l\'installation et la surveillance.',
+      cta: lang === 'en' ? 'Schedule Free Solar Assessment' : 'Planifier une Évaluation Solaire Gratuite',
       link: PageRoute.CONTACT
     },
     {
       image: IMAGES.hero3,
-      title: TEXTS[lang]['hero.slide3.title'],
-      subtitle: TEXTS[lang]['hero.slide3.subtitle'],
-      cta: TEXTS[lang]['nav.what_we_do'],
-      link: PageRoute.WHAT_WE_DO
+      title: lang === 'en' ? 'Modern Workplace, 30% Less Cost' : 'Lieu de Travail Moderne, 30% Moins Cher',
+      subtitle: lang === 'en' ? 'Flexible workspace solutions that scale with your business. No long-term leases. No surprises.' : 'Solutions d\'espace de travail flexibles qui s\'adaptent à votre entreprise. Pas de baux à long terme. Pas de surprises.',
+      cta: lang === 'en' ? 'Explore Workspace Options' : 'Explorer les Options d\'Espace de Travail',
+      link: PageRoute.CONTACT
     }
   ];
 

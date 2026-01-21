@@ -1,0 +1,57 @@
+import React from 'react';
+import { Language } from '../types';
+import { TESTIMONIALS } from '../data';
+
+interface TestimonialsProps {
+  lang: Language;
+}
+
+export const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
+  const testimonials = TESTIMONIALS[lang];
+
+  return (
+    <section className="py-24 bg-alamine-50 dark:bg-slate-900">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-alamine-900 dark:text-white mb-4">
+            {lang === Language.EN ? 'What Our Clients Say' : 'Ce Que Disent Nos Clients'}
+          </h2>
+          <p className="text-xl text-slate-600 dark:text-slate-300">
+            {lang === Language.EN ? 'Real results from real businesses' : 'Résultats réels d\'entreprises réelles'}
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {testimonials.map((testimonial, idx) => (
+            <div key={idx} className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow">
+              {/* Stars */}
+              <div className="flex gap-1 mb-4">
+                {[...Array(testimonial.rating)].map((_, i) => (
+                  <span key={i} className="text-energy-500 text-lg">★</span>
+                ))}
+              </div>
+
+              {/* Quote */}
+              <p className="text-slate-700 dark:text-slate-300 italic mb-6 leading-relaxed">
+                "{testimonial.quote}"
+              </p>
+
+              {/* Author */}
+              <div className="flex items-center gap-4">
+                <img
+                  src={testimonial.image}
+                  alt={testimonial.name}
+                  className="w-12 h-12 rounded-full object-cover"
+                />
+                <div>
+                  <p className="font-bold text-slate-900 dark:text-white">{testimonial.name}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{testimonial.title}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};

@@ -2,6 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Layout } from './components/Layout';
 import { Button } from './components/Button';
 import { HeroCarousel } from './components/HeroCarousel';
+import { Testimonials } from './components/Testimonials';
+import { CaseStudies } from './components/CaseStudies';
+import { Pricing } from './components/Pricing';
+import { FAQComponent } from './components/FAQ';
+import { Team } from './components/Team';
+import { DownloadResource } from './components/DownloadResource';
 import { Language, PageRoute, Theme } from './types';
 import { TEXTS, IMAGES } from './constants';
 
@@ -63,6 +69,24 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials lang={lang} />
+
+      {/* Case Studies */}
+      <CaseStudies lang={lang} />
+
+      {/* Download Resources */}
+      <DownloadResource lang={lang} />
+
+      {/* Pricing */}
+      <Pricing lang={lang} />
+
+      {/* Team */}
+      <Team lang={lang} />
+
+      {/* FAQ */}
+      <FAQComponent lang={lang} />
     </div>
   );
 };
