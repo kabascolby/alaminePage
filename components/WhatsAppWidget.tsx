@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Language } from '../types';
 import { CONTACT_INFO } from '../data';
 
@@ -9,6 +9,10 @@ interface WhatsAppWidgetProps {
 export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [topic, setTopic] = useState<'sales' | 'support' | 'general'>('sales');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [details, setDetails] = useState('');
 
   const messages = {
     [Language.EN]: {
@@ -18,7 +22,13 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
       sales: "💼 Sales Inquiry",
       support: "🛠️ Technical Support",
       general: "💬 General Question",
-      startChat: "Start Chat"
+      startChat: "Start Chat",
+      topicLabel: "Topic",
+      nameLabel: "Name (optional)",
+      emailLabel: "Email (optional)",
+      detailsLabel: "How can we help?",
+      detailsPlaceholder: "Share a bit about your need (project, timeline, location)...",
+      send: "Send on WhatsApp"
     },
     [Language.FR]: {
       greeting: "Bonjour! 👋",
@@ -27,7 +37,13 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
       sales: "💼 Demande de vente",
       support: "🛠️ Support technique",
       general: "💬 Question générale",
-      startChat: "Démarrer le chat"
+      startChat: "Démarrer le chat",
+      topicLabel: "Sujet",
+      nameLabel: "Nom (optionnel)",
+      emailLabel: "Email (optionnel)",
+      detailsLabel: "Comment pouvons-nous aider ?",
+      detailsPlaceholder: "Partagez votre besoin (projet, échéance, localisation)...",
+      send: "Envoyer sur WhatsApp"
     }
   };
 
@@ -52,6 +68,27 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
     const url = `https://wa.me/${phone}?text=${encodedMessage}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
+  };
+
+  useEffect(() => {
+    const savedName = localStorage.getItem('wa_name');
+    const savedEmail = localStorage.getItem('wa_email');
+    if (savedName) setName(savedName);
+    if (savedEmail) setEmail(savedEmail);
+  }, []);
+
+  useEffect(() => {
+    if (name) localStorage.setItem('wa_name', name);
+    if (email) localStorage.setItem('wa_email', email);
+  }, [name, email]);
+
+  const sendCustom = () => {
+    const topicLabel = messages[lang][topic];
+    const intro = messages[lang].placeholderMessage;
+    const detailText = details || messages[lang].placeholderMessage;
+    const contactLine = [name && `Name: ${name}`, email && `Email: ${email}`].filter(Boolean).join(' | ');
+    const composed = `${intro}\nTopic: ${topicLabel}\n${contactLine ? contactLine + '\n' : ''}Details: ${detailText}`;
+    openWhatsApp(composed);
   };
 
   if (!isVisible) return null;
@@ -119,16 +156,63 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
                 ))}
               </div>
 
-              {/* Custom Message */}
-              <button
-                onClick={() => openWhatsApp(messages[lang].placeholderMessage)}
-                className="w-full mt-4 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl active:scale-98 flex items-center justify-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.798c0 2.693.89 5.256 2.546 7.386L2.257 22.7l2.792-.898A9.875 9.875 0 0012.25 23.95c5.437 0 9.986-4.422 10.237-9.91.013-.237.019-.474.019-.711a9.868 9.868 0 00-9.747-9.81" />
-                </svg>
-                {messages[lang].startChat}
-              </button>
+              {/* Custom Form */}
+              <div className="mt-4 space-y-3">
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].topicLabel}</label>
+                    <select
+                      value={topic}
+                      onChange={(e) => setTopic(e.target.value as 'sales' | 'support' | 'general')}
+                      className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
+                    >
+                      <option value="sales">{messages[lang].sales}</option>
+                      <option value="support">{messages[lang].support}</option>
+                      <option value="general">{messages[lang].general}</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].nameLabel}</label>
+                    <input
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
+                      placeholder={messages[lang].nameLabel}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].emailLabel}</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
+                    placeholder="name@email.com"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].detailsLabel}</label>
+                  <textarea
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    rows={3}
+                    className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
+                    placeholder={messages[lang].detailsPlaceholder}
+                  />
+                </div>
+
+                <button
+                  onClick={sendCustom}
+                  className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                  disabled={!details.trim() && !name.trim() && !email.trim()}
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.798c0 2.693.89 5.256 2.546 7.386L2.257 22.7l2.792-.898A9.875 9.875 0 0012.25 23.95c5.437 0 9.986-4.422 10.237-9.91.013-.237.019-.474.019-.711a9.868 9.868 0 00-9.747-9.81" />
+                  </svg>
+                  {messages[lang].send}
+                </button>
+              </div>
 
               <p className="text-center text-xs text-gray-500 dark:text-gray-500 mt-3">
                 {lang === Language.EN ? 'Response time: 2 hours during business hours' : 'Temps de réponse: 2h pendant les heures ouvrables'}
