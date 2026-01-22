@@ -13,6 +13,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [details, setDetails] = useState('');
+  const [hasBadge, setHasBadge] = useState(true);
 
   const messages = {
     [Language.EN]: {
@@ -68,19 +69,27 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
     const url = `https://wa.me/${phone}?text=${encodedMessage}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
+    markBadgeSeen();
   };
 
   useEffect(() => {
     const savedName = localStorage.getItem('wa_name');
     const savedEmail = localStorage.getItem('wa_email');
+    const badgeSeen = localStorage.getItem('wa_badge_seen');
     if (savedName) setName(savedName);
     if (savedEmail) setEmail(savedEmail);
+    if (badgeSeen === 'true') setHasBadge(false);
   }, []);
 
   useEffect(() => {
     if (name) localStorage.setItem('wa_name', name);
     if (email) localStorage.setItem('wa_email', email);
   }, [name, email]);
+
+  const markBadgeSeen = () => {
+    setHasBadge(false);
+    localStorage.setItem('wa_badge_seen', 'true');
+  };
 
   const sendCustom = () => {
     const topicLabel = messages[lang][topic];
@@ -89,6 +98,12 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
     const contactLine = [name && `Name: ${name}`, email && `Email: ${email}`].filter(Boolean).join(' | ');
     const composed = `${intro}\nTopic: ${topicLabel}\n${contactLine ? contactLine + '\n' : ''}Details: ${detailText}`;
     openWhatsApp(composed);
+  };
+
+  const callUs = () => {
+    const tel = CONTACT_INFO.us.phone.replace(/[^\d+]/g, '');
+    window.location.href = `tel:${tel}`;
+    markBadgeSeen();
   };
 
   if (!isVisible) return null;
@@ -112,9 +127,9 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
                 </div>
                 <div>
                   <h3 className="text-white font-bold text-lg">Alamine</h3>
-                  <p className="text-green-100 text-xs flex items-center gap-1">
+                  <p className="text-green-100 text-xs flex items-center gap-2">
                     <span className="w-2 h-2 bg-green-200 rounded-full animate-pulse"></span>
-                    Online
+                    Online · {CONTACT_INFO.us.hours}
                   </p>
                 </div>
               </div>
@@ -154,6 +169,13 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
                     {msg}
                   </button>
                 ))}
+                <button
+                  onClick={callUs}
+                  className="w-full text-left bg-white dark:bg-slate-800 hover:bg-green-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-lg p-3 text-sm text-gray-700 dark:text-gray-300 transition-all duration-200 hover:border-green-500 hover:shadow-md active:scale-98 flex items-center justify-between"
+                >
+                  <span>{lang === Language.EN ? '📞 Call us now' : '📞 Appelez-nous'}</span>
+                  <span className="font-semibold text-green-600 dark:text-green-400">{CONTACT_INFO.us.phone}</span>
+                </button>
               </div>
 
               {/* Custom Form */}
@@ -223,12 +245,15 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
 
         {/* Main Button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => {
+            setIsOpen(!isOpen);
+            markBadgeSeen();
+          }}
           className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-full p-4 shadow-2xl hover:shadow-green-500/50 transition-all duration-300 hover:scale-110 active:scale-95 group relative"
           aria-label="Open WhatsApp Chat"
         >
           {/* Notification Badge */}
-          {!isOpen && (
+          {!isOpen && hasBadge && (
             <span className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold animate-bounce">
               1
             </span>
