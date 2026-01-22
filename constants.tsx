@@ -247,13 +247,13 @@ export const ALAMINE_LOGO = (props: React.SVGProps<SVGSVGElement>) => (
 // Using diverse imagery with African American personas and tech contexts
 export const IMAGES = {
   // Hero 1: African Tech Leadership / Modern Office
-  hero1: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1920', 
+  hero1: '/images/hero-1.svg', 
   
   // Hero 2: Renewable Energy in Africa (Solar)
-  hero2: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&q=80&w=1920',
+  hero2: '/images/hero-2.svg',
   
   // Hero 3: Black Woman in Tech (Keep existing, it's good)
-  hero3: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1920', 
+  hero3: '/images/hero-3.svg', 
   
   // Services
   workplace: 'https://images.unsplash.com/photo-1504384308090-c54be3855091?auto=format&fit=crop&q=80&w=800', // Modern Diverse Workspace
@@ -264,5 +264,5 @@ export const IMAGES = {
   energy: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80&w=800', // Wind/Solar general
   
   // About Us: Conakry/African City Vibe or Team
-  about_us: 'https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&fit=crop&q=80&w=1000', // Professional African Team
+  about_us: '/images/about-banner.svg', // Guinea / West Africa banner
 };

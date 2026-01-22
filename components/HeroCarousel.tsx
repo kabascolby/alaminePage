@@ -15,22 +15,22 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ lang, onNavigate }) 
   const slides = [
     {
       image: IMAGES.hero1,
-      title: lang === 'en' ? 'Reduce IT Costs by Up to 42%' : 'Réduisez les Coûts Informatiques jusqu\'à 42%',
-      subtitle: lang === 'en' ? 'Enterprise-grade IT services without the enterprise costs. Global support from Silicon Valley to Conakry.' : 'Services informatiques de classe entreprise sans les coûts d\'entreprise. Support mondial de la Silicon Valley à Conakry.',
-      cta: lang === 'en' ? 'Get Free IT Audit' : 'Obtenir un Audit IT Gratuit',
+      title: lang === 'en' ? 'African‑Led IT & Cloud from Guinea' : 'IT & Cloud pilotés par l\'Afrique depuis la Guinée',
+      subtitle: lang === 'en' ? 'Enterprise-grade services from Conakry to Silicon Valley.' : 'Services de niveau entreprise de Conakry à la Silicon Valley.',
+      cta: lang === 'en' ? 'Talk to Our Guinea Team' : 'Parlez à notre équipe en Guinée',
       link: PageRoute.CONTACT
     },
     {
       image: IMAGES.hero2,
-      title: lang === 'en' ? 'Go Solar, Save $50K+/Year' : 'Passez au Solaire, Économisez 50K$/An+',
-      subtitle: lang === 'en' ? 'Complete solar installations with 7-9 year ROI. We handle permits, installation, and monitoring.' : 'Installations solaires complètes avec ROI 7-9 ans. Nous gérons les permis, l\'installation et la surveillance.',
-      cta: lang === 'en' ? 'Schedule Free Solar Assessment' : 'Planifier une Évaluation Solaire Gratuite',
+      title: lang === 'en' ? 'Solar for West Africa, Real ROI' : 'Solaire pour l\'Afrique de l\'Ouest, ROI réel',
+      subtitle: lang === 'en' ? 'Permits, installation, monitoring—tailored for Guinea businesses.' : 'Permis, installation, suivi—adaptés aux entreprises guinéennes.',
+      cta: lang === 'en' ? 'Free Solar Assessment' : 'Évaluation solaire gratuite',
       link: PageRoute.CONTACT
     },
     {
       image: IMAGES.hero3,
-      title: lang === 'en' ? 'Modern Workplace, 30% Less Cost' : 'Lieu de Travail Moderne, 30% Moins Cher',
-      subtitle: lang === 'en' ? 'Flexible workspace solutions that scale with your business. No long-term leases. No surprises.' : 'Solutions d\'espace de travail flexibles qui s\'adaptent à votre entreprise. Pas de baux à long terme. Pas de surprises.',
+      title: lang === 'en' ? 'Modern Workspaces in Conakry' : 'Espaces de travail modernes à Conakry',
+      subtitle: lang === 'en' ? 'Flexible offices and collaboration spaces that grow with you.' : 'Bureaux flexibles et espaces collaboratifs qui évoluent avec vous.',
       cta: lang === 'en' ? 'Explore Workspace Options' : 'Explorer les Options d\'Espace de Travail',
       link: PageRoute.CONTACT
     }
