@@ -10,12 +10,12 @@ export const TEXTS: Translations = {
     'nav.contact': 'Contact Us',
     'common.read_more': 'Read More',
     
-    'hero.slide1.title': 'Building the Future of Work',
-    'hero.slide1.subtitle': 'From Guinea to California, we design workplaces that inspire innovation.',
-    'hero.slide2.title': 'Sustainable Energy Solutions',
-    'hero.slide2.subtitle': 'Empowering communities with solar, roofing, and battery storage systems.',
-    'hero.slide3.title': 'Digital Transformation',
-    'hero.slide3.subtitle': 'AI-driven cloud infrastructure and cybersecurity for a resilient world.',
+    'hero.slide1.title': 'Bridging Continents',
+    'hero.slide1.subtitle': 'From Conakry to California, we connect West African potential with Global innovation.',
+    'hero.slide2.title': 'Powering the Future',
+    'hero.slide2.subtitle': 'Sustainable solar and battery storage solutions designed for local resilience.',
+    'hero.slide3.title': 'The Future of Work',
+    'hero.slide3.subtitle': 'Creating modern, collaborative digital workspaces for African businesses.',
 
     'about.title': 'Our Global Footprint',
     'about.subtitle': 'Bridging the gap between Silicon Valley innovation and West African potential.',
@@ -109,12 +109,12 @@ export const TEXTS: Translations = {
     'nav.contact': 'Contactez-nous',
     'common.read_more': 'Lire la suite',
     
-    'hero.slide1.title': 'Construire l\'Avenir du Travail',
-    'hero.slide1.subtitle': 'De la Guinée à la Californie, nous concevons des espaces qui inspirent l\'innovation.',
-    'hero.slide2.title': 'Solutions Énergétiques Durables',
-    'hero.slide2.subtitle': 'Autonomiser les communautés avec le solaire, la toiture et le stockage d\'énergie.',
-    'hero.slide3.title': 'Transformation Numérique',
-    'hero.slide3.subtitle': 'Infrastructure cloud pilotée par l\'IA et cybersécurité pour un monde résilient.',
+    'hero.slide1.title': 'Un Pont Entre Deux Continents',
+    'hero.slide1.subtitle': 'De Conakry à la Californie, nous connectons le potentiel ouest-africain à l\'innovation mondiale.',
+    'hero.slide2.title': 'Énergiser l\'Avenir',
+    'hero.slide2.subtitle': 'Solutions solaires et de stockage durables conçues pour la résilience locale.',
+    'hero.slide3.title': 'L\'Avenir du Travail',
+    'hero.slide3.subtitle': 'Création d\'espaces de travail numériques, modernes et collaboratifs pour les entreprises africaines.',
 
     'about.title': 'Notre Empreinte Mondiale',
     'about.subtitle': 'Combler le fossé entre l\'innovation de la Silicon Valley et le potentiel ouest-africain.',
@@ -246,23 +246,19 @@ export const ALAMINE_LOGO = (props: React.SVGProps<SVGSVGElement>) => (
 
 // Using diverse imagery with African American personas and tech contexts
 export const IMAGES = {
-  // Hero 1: African Tech Leadership / Modern Office
-  hero1: '/images/hero-1.svg', 
-  
-  // Hero 2: Renewable Energy in Africa (Solar)
-  hero2: '/images/hero-2.svg',
-  
-  // Hero 3: Black Woman in Tech (Keep existing, it's good)
-  hero3: '/images/hero-3.svg', 
+  // Hero: use real, royalty-free photos with African/Guinea context
+  hero1: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80', // West Africa skyline/night city
+  hero2: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1920&q=80', // Solar installation
+  hero3: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80', // Collaborative workspace
   
   // Services
-  workplace: 'https://images.unsplash.com/photo-1504384308090-c54be3855091?auto=format&fit=crop&q=80&w=800', // Modern Diverse Workspace
-  it: 'https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&q=80&w=800', // Black man working on server/tech
-  cloud: 'https://images.unsplash.com/photo-1551739440-5dd934dbe48d?auto=format&fit=crop&q=80&w=800', // Abstract Tech
-  cyber: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800', // Cyber lock
-  education: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800', // African students
-  energy: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80&w=800', // Wind/Solar general
+  workplace: 'https://images.unsplash.com/photo-1593642532744-d377ab507dc8?auto=format&fit=crop&q=80&w=800', // Modern Tech Office
+  it: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800', // Black Woman Tech Professional
+  cloud: 'https://images.unsplash.com/photo-1544197150-b99a580bbc7c?auto=format&fit=crop&q=80&w=800', // Server Data Center
+  cyber: 'https://images.unsplash.com/photo-1614064641938-3bcee52970f9?auto=format&fit=crop&q=80&w=800', // Digital Security Lock
+  education: 'https://images.unsplash.com/photo-1529390003875-981600f68d6d?auto=format&fit=crop&q=80&w=800', // African students/classroom
+  energy: 'https://images.unsplash.com/photo-1566093097221-85652989c718?auto=format&fit=crop&q=80&w=800', // Solar Panels Low Angle
   
-  // About Us: Conakry/African City Vibe or Team
-  about_us: '/images/about-banner.svg', // Guinea / West Africa banner
+  // About Us
+  about_us: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80', // Diverse Team High Five
 };
