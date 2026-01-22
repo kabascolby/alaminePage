@@ -48,7 +48,7 @@ export const Layout: React.FC<LayoutProps> = ({
     <div className="min-h-screen flex flex-col font-sans">
       {/* Header */}
       <header
-        className={`fixed w-full top-0 left-0 z-50 transition-all duration-500 ease-in-out ${
+        className={`fixed w-full top-0 left-0 z-[100] transition-all duration-500 ease-in-out ${
           isScrolled
             ? 'bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-md border-b border-gray-100 dark:border-slate-800'
             : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent'
