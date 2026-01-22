@@ -1,301 +1,425 @@
-import React, { useEffect, useState } from 'react';
-import { Language } from '../types';
+import React, { useEffect, useState, useRef } from 'react';
+import { Language, PageRoute } from '../types';
 import { CONTACT_INFO } from '../data';
 
 interface WhatsAppWidgetProps {
   lang: Language;
+  currentPage: PageRoute;
 }
 
-export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang }) => {
+type MessageSender = 'agent' | 'user';
+
+interface ChatMessage {
+  id: string;
+  text: string;
+  sender: MessageSender;
+  timestamp: Date;
+}
+
+export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPage }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [topic, setTopic] = useState<'sales' | 'support' | 'general'>('sales');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [details, setDetails] = useState('');
   const [hasBadge, setHasBadge] = useState(true);
+  const [isTyping, setIsTyping] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [step, setStep] = useState<'greeting' | 'topic' | 'details' | 'contact' | 'ready'>('greeting');
+  
+  // User Input State
+  const [topic, setTopic] = useState('');
+  const [details, setDetails] = useState('');
+  const [userInfo, setUserInfo] = useState({ name: '', email: '' });
 
-  const messages = {
-    [Language.EN]: {
-      greeting: "Hello! 👋",
-      subtitle: "Need help? Chat with us on WhatsApp",
-      placeholderMessage: "Hello! I'm interested in learning more about Alamine's services.",
-      sales: "💼 Sales Inquiry",
-      support: "🛠️ Technical Support",
-      general: "💬 General Question",
-      startChat: "Start Chat",
-      topicLabel: "Topic",
-      nameLabel: "Name (optional)",
-      emailLabel: "Email (optional)",
-      detailsLabel: "How can we help?",
-      detailsPlaceholder: "Share a bit about your need (project, timeline, location)...",
-      send: "Send on WhatsApp"
-    },
-    [Language.FR]: {
-      greeting: "Bonjour! 👋",
-      subtitle: "Besoin d'aide? Chattez avec nous sur WhatsApp",
-      placeholderMessage: "Bonjour! Je souhaite en savoir plus sur les services d'Alamine.",
-      sales: "💼 Demande de vente",
-      support: "🛠️ Support technique",
-      general: "💬 Question générale",
-      startChat: "Démarrer le chat",
-      topicLabel: "Sujet",
-      nameLabel: "Nom (optionnel)",
-      emailLabel: "Email (optionnel)",
-      detailsLabel: "Comment pouvons-nous aider ?",
-      detailsPlaceholder: "Partagez votre besoin (projet, échéance, localisation)...",
-      send: "Envoyer sur WhatsApp"
-    }
-  };
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const quickMessages = {
-    [Language.EN]: [
-      "💼 I'm interested in your IT services",
-      "⚡ Tell me about your energy solutions",
-      "🏢 Workplace solutions inquiry",
-      "📞 Request a consultation"
-    ],
-    [Language.FR]: [
-      "💼 Je suis intéressé par vos services IT",
-      "⚡ Parlez-moi de vos solutions énergétiques",
-      "🏢 Demande de solutions pour l'espace de travail",
-      "📞 Demander une consultation"
-    ]
-  };
-
-  const openWhatsApp = (message: string) => {
-    const phone = CONTACT_INFO.us.whatsapp;
-    const encodedMessage = encodeURIComponent(message);
-    const url = `https://wa.me/${phone}?text=${encodedMessage}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setIsOpen(false);
-    markBadgeSeen();
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   useEffect(() => {
+    scrollToBottom();
+  }, [messages, isTyping]);
+
+  useEffect(() => {
+    // Check for saved user info
     const savedName = localStorage.getItem('wa_name');
     const savedEmail = localStorage.getItem('wa_email');
     const badgeSeen = localStorage.getItem('wa_badge_seen');
-    if (savedName) setName(savedName);
-    if (savedEmail) setEmail(savedEmail);
+    
+    if (savedName || savedEmail) {
+      setUserInfo({ 
+        name: savedName || '', 
+        email: savedEmail || '' 
+      });
+    }
+    
     if (badgeSeen === 'true') setHasBadge(false);
   }, []);
 
-  useEffect(() => {
-    if (name) localStorage.setItem('wa_name', name);
-    if (email) localStorage.setItem('wa_email', email);
-  }, [name, email]);
+  // Reset chat when opened if it was empty/closed for a long time? 
+  // For now, let's keep it simple: unique session per page load, or persist?
+  // Let's persist basic state but reset conversation flow on open if empty.
 
-  const markBadgeSeen = () => {
+  useEffect(() => {
+    if (isOpen && messages.length === 0) {
+      startConversation();
+    }
+  }, [isOpen]);
+
+  const addMessage = (text: string, sender: MessageSender) => {
+    setMessages(prev => [...prev, {
+      id: Math.random().toString(36).substr(2, 9),
+      text,
+      sender,
+      timestamp: new Date()
+    }]);
+  };
+
+  const simulateAgentType = async (text: string, delay = 1000) => {
+    setIsTyping(true);
+    await new Promise(r => setTimeout(r, delay));
+    setIsTyping(false);
+    addMessage(text, 'agent');
+  };
+
+  const getGreetingByPage = () => {
+    // English Greetings
+    if (lang === Language.EN) {
+        switch (currentPage) {
+            case PageRoute.PRICING: return "Hi there! I see you're looking at our pricing. Need a custom quote?";
+            case PageRoute.CONTACT: return "Hello! Ready to get in touch? We reply fastest on WhatsApp.";
+            case PageRoute.CAREERS: return "Hi! Interested in joining the team? I can help guide you.";
+            case PageRoute.WHAT_WE_DO: return "Exploring our services? Let me know what specific solution you need.";
+            default: return "Hello! 👋 Welcome to Alamine. How can I help you accelerate your business today?";
+        }
+    }
+    // French Greetings
+    switch (currentPage) {
+        case PageRoute.PRICING: return "Bonjour ! Je vois que vous regardez nos tarifs. Besoin d'un devis personnalisé ?";
+        case PageRoute.CONTACT: return "Bonjour ! Prêt à nous contacter ? Nous répondons plus vite sur WhatsApp.";
+        case PageRoute.CAREERS: return "Salut ! Intéressé par rejoindre l'équipe ? Je peux vous guider.";
+        case PageRoute.WHAT_WE_DO: return "Vous explorez nos services ? Dites-moi de quelle solution spécifique vous avez besoin.";
+        default: return "Bonjour ! 👋 Bienvenue chez Alamine. Comment puis-je vous aider à accélérer votre entreprise aujourd'hui ?";
+    }
+  };
+
+  const startConversation = async () => {
+    await simulateAgentType(getGreetingByPage(), 600);
+    setStep('topic');
+  };
+
+  const handleTopicSelect = (selectedTopic: string) => {
+    setTopic(selectedTopic);
+    addMessage(selectedTopic, 'user');
+    setStep('details');
+    handleDetailsRequest();
+  };
+
+  const handleDetailsRequest = async () => {
+    const msg = lang === Language.EN 
+        ? "Great. Could you share a few details about what you need?" 
+        : "Super. Pourriez-vous partager quelques détails sur ce dont vous avez besoin ?";
+    await simulateAgentType(msg, 800);
+  };
+
+  const handleDetailsSubmit = (text: string) => {
+    setDetails(text);
+    addMessage(text, 'user');
+    
+    // If we already have name/email, skip to ready
+    if (userInfo.name || userInfo.email) {
+        setStep('ready');
+        finishConversation();
+    } else {
+        setStep('contact');
+        askForContact();
+    }
+  };
+
+  const askForContact = async () => {
+    const msg = lang === Language.EN
+        ? "Just one last thing - what's your name so we know who we're chatting with?" // Soft ask
+        : "Juste une dernière chose - quel est votre nom pour que nous sachions avec qui nous discutons ?";
+    await simulateAgentType(msg, 800);
+  };
+
+  const handleContactSubmit = (name: string, email: string) => {
+    setUserInfo({ name, email });
+    localStorage.setItem('wa_name', name);
+    localStorage.setItem('wa_email', email);
+    
+    const displayText = `${name}${email ? ` (${email})` : ''}`;
+    addMessage(displayText, 'user');
+    
+    setStep('ready');
+    finishConversation(name);
+  };
+
+  const finishConversation = async (name?: string) => {
+    const userName = name || userInfo.name || 'Friend';
+    const msg = lang === Language.EN
+        ? `Thanks ${userName}! Click the button below to continue this chat on WhatsApp directly with our team.`
+        : `Merci ${userName} ! Cliquez sur le bouton ci-dessous pour continuer cette discussion sur WhatsApp directement avec notre équipe.`;
+    await simulateAgentType(msg, 800);
+  };
+
+  const openWhatsApp = () => {
+    const phone = CONTACT_INFO.us.whatsapp;
+    
+    // Construct the final message
+    const intro = lang === Language.EN ? "Hi Alamine Team," : "Bonjour l'équipe Alamine,";
+    const contextLine = `Context: ${currentPage}`; // Internal context
+    const topicLine = topic ? `Topic: ${topic}` : '';
+    const detailsLine = details ? `Details: ${details}` : '';
+    const userLine = userInfo.name ? `From: ${userInfo.name} ${userInfo.email ? `<${userInfo.email}>` : ''}` : '';
+    
+    const finalMessage = [intro, topicLine, detailsLine, userLine, `(${contextLine})`].filter(Boolean).join('\n\n');
+    
+    const encodedMessage = encodeURIComponent(finalMessage);
+    const url = `https://wa.me/${phone}?text=${encodedMessage}`;
+    
+    window.open(url, '_blank', 'noopener,noreferrer');
+    
+    setIsOpen(false);
     setHasBadge(false);
     localStorage.setItem('wa_badge_seen', 'true');
   };
 
-  const sendCustom = () => {
-    const topicLabel = messages[lang][topic];
-    const intro = messages[lang].placeholderMessage;
-    const detailText = details || messages[lang].placeholderMessage;
-    const contactLine = [name && `Name: ${name}`, email && `Email: ${email}`].filter(Boolean).join(' | ');
-    const composed = `${intro}\nTopic: ${topicLabel}\n${contactLine ? contactLine + '\n' : ''}Details: ${detailText}`;
-    openWhatsApp(composed);
+  // --- Render Helpers ---
+
+  const topicOptions = {
+    [Language.EN]: ["💼 Sales Inquiry", "🛠️ Technical Support", "⚡ Energy Solutions", "💬 General Question"],
+    [Language.FR]: ["💼 Demande de vente", "🛠️ Support technique", "⚡ Solutions énergétiques", "💬 Question générale"]
   };
 
-  const callUs = () => {
-    const tel = CONTACT_INFO.us.phone.replace(/[^\d+]/g, '');
-    window.location.href = `tel:${tel}`;
-    markBadgeSeen();
+  const UI_TEXT = {
+    [Language.EN]: {
+        agentName: "Alamine Support",
+        online: "Online",
+        inputPlaceholder: "Type your message...",
+        send: "Send",
+        startChat: "Start WhatsApp Chat",
+        skip: "Skip",
+        poweredBy: "Powered by Alamine"
+    },
+    [Language.FR]: {
+        agentName: "Support Alamine",
+        online: "En ligne",
+        inputPlaceholder: "Tapez votre message...",
+        send: "Envoyer",
+        startChat: "Ouvrir WhatsApp",
+        skip: "Passer",
+        poweredBy: "Propulsé par Alamine"
+    }
   };
 
-  if (!isVisible) return null;
+  const t = UI_TEXT[lang];
+
+  if (!hasBadge && !isOpen) {
+     // Optional: logic to hide completely if needed, but usually we keep the button.
+  }
 
   return (
     <>
-      {/* Floating WhatsApp Button */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
-        {/* Chat Window */}
-        {isOpen && (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-80 sm:w-96 overflow-hidden animate-slideUp border border-gray-200 dark:border-slate-700">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-green-500 to-green-600 p-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg p-1">
-                  <img 
-                    src="/whatsapp_logo.svg" 
-                    alt="WhatsApp" 
-                    className="w-full h-full"
-                  />
+      {/* Floating Button with Premium Pulse */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 font-sans">
+        
+        {/* Main Chat Window */}
+        <div 
+          className={`
+            transition-all duration-300 ease-out origin-bottom-right
+            ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-90 opacity-0 translate-y-10 pointer-events-none'}
+            bg-white dark:bg-slate-900 
+            w-[90vw] sm:w-96 h-[500px] sm:h-[600px] max-h-[80vh]
+            rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-800
+            flex flex-col overflow-hidden
+          `}
+        >
+          {/* Header */}
+          <div className="bg-gradient-to-r from-alamine-900 to-slate-900 p-4 shrink-0 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1">
+                   <img src="/whatsapp_logo.svg" alt="WA" className="w-full h-full" />
                 </div>
-                <div>
-                  <h3 className="text-white font-bold text-lg">Alamine</h3>
-                  <p className="text-green-100 text-xs flex items-center gap-2">
-                    <span className="w-2 h-2 bg-green-200 rounded-full animate-pulse"></span>
-                    Online · {CONTACT_INFO.us.hours}
-                  </p>
-                </div>
+                <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-slate-900 rounded-full"></span>
               </div>
-              <button
+              <div>
+                <h3 className="text-white font-bold text-sm">{t.agentName}</h3>
+                <p className="text-white/60 text-xs">{t.online}</p>
+              </div>
+            </div>
+            <button 
                 onClick={() => setIsOpen(false)}
-                className="text-white hover:bg-white/20 p-1.5 rounded-full transition-colors"
-                aria-label="Close chat"
-              >
+                className="text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+            >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
-              </button>
-            </div>
-
-            {/* Content */}
-            <div className="p-4 max-h-96 overflow-y-auto bg-gray-50 dark:bg-slate-950">
-              <div className="bg-white dark:bg-slate-800 rounded-lg p-3 shadow-sm mb-4">
-                <p className="text-sm text-gray-700 dark:text-gray-300">
-                  {messages[lang].greeting}
-                </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  {messages[lang].subtitle}
-                </p>
-              </div>
-
-              {/* Quick Messages */}
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wide">
-                  {lang === Language.EN ? 'Quick Messages' : 'Messages rapides'}
-                </p>
-                {quickMessages[lang].map((msg, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => openWhatsApp(msg)}
-                    className="w-full text-left bg-white dark:bg-slate-800 hover:bg-green-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-lg p-3 text-sm text-gray-700 dark:text-gray-300 transition-all duration-200 hover:border-green-500 hover:shadow-md active:scale-98"
-                  >
-                    {msg}
-                  </button>
-                ))}
-                <button
-                  onClick={callUs}
-                  className="w-full text-left bg-white dark:bg-slate-800 hover:bg-green-50 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-lg p-3 text-sm text-gray-700 dark:text-gray-300 transition-all duration-200 hover:border-green-500 hover:shadow-md active:scale-98 flex items-center justify-between"
-                >
-                  <span>{lang === Language.EN ? '📞 Call us now' : '📞 Appelez-nous'}</span>
-                  <span className="font-semibold text-green-600 dark:text-green-400">{CONTACT_INFO.us.phone}</span>
-                </button>
-              </div>
-
-              {/* Custom Form */}
-              <div className="mt-4 space-y-3">
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].topicLabel}</label>
-                    <select
-                      value={topic}
-                      onChange={(e) => setTopic(e.target.value as 'sales' | 'support' | 'general')}
-                      className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
-                    >
-                      <option value="sales">{messages[lang].sales}</option>
-                      <option value="support">{messages[lang].support}</option>
-                      <option value="general">{messages[lang].general}</option>
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].nameLabel}</label>
-                    <input
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
-                      placeholder={messages[lang].nameLabel}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].emailLabel}</label>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
-                    placeholder="name@email.com"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">{messages[lang].detailsLabel}</label>
-                  <textarea
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    rows={3}
-                    className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-green-500 focus:outline-none text-gray-700 dark:text-gray-200"
-                    placeholder={messages[lang].detailsPlaceholder}
-                  />
-                </div>
-
-                <button
-                  onClick={sendCustom}
-                  className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 shadow-lg hover:shadow-xl active:scale-98 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-                  disabled={!details.trim() && !name.trim() && !email.trim()}
-                >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.798c0 2.693.89 5.256 2.546 7.386L2.257 22.7l2.792-.898A9.875 9.875 0 0012.25 23.95c5.437 0 9.986-4.422 10.237-9.91.013-.237.019-.474.019-.711a9.868 9.868 0 00-9.747-9.81" />
-                  </svg>
-                  {messages[lang].send}
-                </button>
-              </div>
-
-              <p className="text-center text-xs text-gray-500 dark:text-gray-500 mt-3">
-                {lang === Language.EN ? 'Response time: 2 hours during business hours' : 'Temps de réponse: 2h pendant les heures ouvrables'}
-              </p>
-            </div>
+            </button>
           </div>
-        )}
 
-        {/* Main Button */}
+          {/* Messages Area */}
+          <div className="flex-1 overflow-y-auto p-4 bg-slate-50 dark:bg-slate-800/50 space-y-4">
+             {messages.map((msg) => (
+               <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                 <div 
+                    className={`
+                        max-w-[80%] rounded-2xl px-4 py-2.5 text-sm shadow-sm
+                        ${msg.sender === 'user' 
+                            ? 'bg-green-600 text-white rounded-br-none' 
+                            : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-bl-none border border-slate-100 dark:border-slate-700'}
+                    `}
+                 >
+                    {msg.text}
+                 </div>
+               </div>
+             ))}
+             
+             {isTyping && (
+               <div className="flex justify-start">
+                 <div className="bg-white dark:bg-slate-800 rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center gap-1">
+                    <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                    <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                    <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                 </div>
+               </div>
+             )}
+             <div ref={messagesEndRef} />
+          </div>
+
+          {/* Interaction Area */}
+          <div className="bg-white dark:bg-slate-900 p-4 border-t border-slate-100 dark:border-slate-800 shrink-0">
+             
+             {/* Step 1: Topics */}
+             {step === 'topic' && !isTyping && (
+                <div className="grid grid-cols-1 gap-2 animate-fadeIn">
+                    {topicOptions[lang].map((opt) => (
+                        <button 
+                            key={opt} 
+                            onClick={() => handleTopicSelect(opt)}
+                            className="text-left text-sm p-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-green-50 dark:hover:bg-slate-700 hover:border-green-500 border border-transparent transition-all duration-200 text-slate-700 dark:text-slate-300 font-medium"
+                        >
+                            {opt}
+                        </button>
+                    ))}
+                </div>
+             )}
+
+             {/* Step 2: Details */}
+             {step === 'details' && !isTyping && (
+                 <form 
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        const val = (e.target as any).elements.details.value;
+                        if (val.trim()) handleDetailsSubmit(val);
+                    }}
+                    className="flex flex-col gap-2 animate-fadeIn"
+                >
+                    <textarea 
+                        name="details"
+                        placeholder={t.inputPlaceholder}
+                        className="w-full text-sm p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"
+                        rows={2}
+                        autoFocus
+                    />
+                    <button type="submit" className="bg-green-600 text-white py-2 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
+                        {t.send}
+                    </button>
+                 </form>
+             )}
+
+             {/* Step 3: Contact (Optional) */}
+             {step === 'contact' && !isTyping && (
+                 <form 
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        const formData = new FormData(e.target as HTMLFormElement);
+                        handleContactSubmit(formData.get('name') as string, formData.get('email') as string);
+                    }}
+                    className="flex flex-col gap-3 animate-fadeIn"
+                >
+                    <input 
+                        name="name"
+                        placeholder={lang === Language.EN ? "Your Name" : "Votre Nom"}
+                        className="w-full text-sm p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+                        required
+                        autoFocus
+                    />
+                    <input 
+                        name="email"
+                        type="email"
+                        placeholder="Email (optional)"
+                        className="w-full text-sm p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    />
+                    <div className="flex gap-2">
+                        <button type="submit" className="flex-1 bg-green-600 text-white py-2 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
+                            {t.send}
+                        </button>
+                        <button 
+                            type="button" 
+                            onClick={() => handleContactSubmit('Guest', '')}
+                            className="px-4 py-2 text-slate-500 text-xs hover:bg-slate-100 rounded-xl"
+                        >
+                            {t.skip}
+                        </button>
+                    </div>
+                 </form>
+             )}
+
+             {/* Step 4: Ready CTA */}
+             {step === 'ready' && !isTyping && (
+                 <div className="animate-fadeIn">
+                     <button 
+                        onClick={openWhatsApp}
+                        className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-3 rounded-xl font-bold shadow-lg hover:shadow-green-500/30 transition-all flex items-center justify-center gap-2 group"
+                     >
+                        <svg className="w-5 h-5 fill-white" viewBox="0 0 16 16">
+                           <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
+                        </svg>
+                        {t.startChat}
+                        <span className="group-hover:translate-x-1 transition-transform">→</span>
+                     </button>
+                 </div>
+             )}
+
+             {/* Footer */}
+             <div className="text-center mt-3">
+                <p className="text-[10px] text-slate-400 uppercase tracking-widest">{t.poweredBy}</p>
+             </div>
+          </div>
+        </div>
+
+        {/* Floating Toggle Button */}
         <button
           onClick={() => {
             setIsOpen(!isOpen);
-            markBadgeSeen();
+            setHasBadge(false);
+            localStorage.setItem('wa_badge_seen', 'true');
           }}
-          className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-full p-4 shadow-2xl hover:shadow-green-500/50 transition-all duration-300 hover:scale-110 active:scale-95 group relative"
-          aria-label="Open WhatsApp Chat"
+          className={`
+            relative z-50 
+            w-16 h-16 rounded-full 
+            flex items-center justify-center 
+            shadow-2xl transition-all duration-300
+            ${isOpen ? 'bg-slate-800 rotate-90 scale-90' : 'bg-[#25D366] hover:bg-[#20bd5a] hover:scale-110'}
+          `}
         >
-          {/* Notification Badge */}
-          {!isOpen && hasBadge && (
-            <span className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold animate-bounce">
-              1
-            </span>
-          )}
-          
-          {/* Icon */}
           {isOpen ? (
-            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
-            <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-9.746 9.798c0 2.693.89 5.256 2.546 7.386L2.257 22.7l2.792-.898A9.875 9.875 0 0012.25 23.95c5.437 0 9.986-4.422 10.237-9.91.013-.237.019-.474.019-.711a9.868 9.868 0 00-9.747-9.81" />
-            </svg>
-          )}
-
-          {/* Pulse Ring */}
-          {!isOpen && (
-            <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-20"></span>
+             <>
+               <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20 duration-1000"></span>
+               <svg className="w-8 h-8 text-white fill-current" viewBox="0 0 16 16">
+                  <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
+               </svg>
+               {hasBadge && (
+                 <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-sm ring-2 ring-white">1</span>
+               )}
+             </>
           )}
         </button>
       </div>
-
-      {/* CSS Animation */}
-      <style>{`
-        @keyframes slideUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-slideUp {
-          animation: slideUp 0.3s ease-out;
-        }
-        .active\:scale-98:active {
-          transform: scale(0.98);
-        }
-      `}</style>
     </>
   );
 };
