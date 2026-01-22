@@ -55,9 +55,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ lang, onNavigate }) 
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-alamine-900/90 via-alamine-900/50 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-alamine-900/50 via-alamine-900/20 to-transparent"></div>
           
           <div className="absolute inset-0 flex items-center">
             <div className="container mx-auto px-4">
