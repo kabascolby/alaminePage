@@ -251,13 +251,13 @@ export const IMAGES = {
   hero2: '/images/hero-2.jpg', // Solar installation
   hero3: '/images/hero-3.jpg', // Collaborative workspace
   
-  // Services
-  workplace: 'https://images.unsplash.com/photo-1593642532744-d377ab507dc8?auto=format&fit=crop&q=80&w=800', // Modern Tech Office
-  it: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800', // Black Woman Tech Professional
-  cloud: 'https://images.unsplash.com/photo-1544197150-b99a580bbc7c?auto=format&fit=crop&q=80&w=800', // Server Data Center
-  cyber: 'https://images.unsplash.com/photo-1614064641938-3bcee52970f9?auto=format&fit=crop&q=80&w=800', // Digital Security Lock
-  education: 'https://images.unsplash.com/photo-1529390003875-981600f68d6d?auto=format&fit=crop&q=80&w=800', // African students/classroom
-  energy: 'https://images.unsplash.com/photo-1566093097221-85652989c718?auto=format&fit=crop&q=80&w=800', // Solar Panels Low Angle
+  // Services: local photo assets for reliability
+  workplace: '/images/workplace.jpg', // Modern Tech Office
+  it: '/images/it.jpg', // Black Woman Tech Professional
+  cloud: '/images/cloud.jpg', // Server Data Center
+  cyber: '/images/cyber.jpg', // Digital Security Lock
+  education: '/images/education.jpg', // African students/classroom
+  energy: '/images/energy.jpg', // Solar Panels Low Angle
   
   // About Us
   about_us: '/images/about-banner.jpg', // Diverse Team High Five
