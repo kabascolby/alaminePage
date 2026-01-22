@@ -11,9 +11,11 @@ export enum Theme {
 
 export enum PageRoute {
   HOME = 'home',
-  WHO_WE_ARE = 'who-we-are', // Qui sommes-nous
-  WHAT_WE_DO = 'what-we-do', // Que faisons-nous / Services
+  WHO_WE_ARE = 'who-we-are',
+  WHAT_WE_DO = 'what-we-do',
   CONTACT = 'contact',
+  PRICING = 'pricing',
+  CAREERS = 'careers',
 }
 
 export interface NavItem {

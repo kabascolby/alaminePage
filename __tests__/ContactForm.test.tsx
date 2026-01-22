@@ -1,0 +1,109 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { ContactForm } from '../components/ContactForm';
+import { Language } from '../types';
+
+describe('ContactForm Component', () => {
+  // Mock fetch global
+  const mockFetch = vi.fn();
+  Object.defineProperty(window, 'fetch', {
+    writable: true,
+    value: mockFetch,
+  });
+
+  beforeEach(() => {
+    mockFetch.mockReset();
+  });
+
+  it('renders correctly with English labels', () => {
+    render(<ContactForm lang={Language.EN} />);
+    expect(screen.getByPlaceholderText('John Doe')).toBeInTheDocument();
+    expect(screen.getByText('Send Message')).toBeInTheDocument();
+  });
+
+  it('shows validation error when submitting empty form', async () => {
+    render(<ContactForm lang={Language.EN} />);
+    
+    const submitBtn = screen.getByText('Send Message');
+    fireEvent.click(submitBtn);
+
+    // Should show error message
+    expect(await screen.findByText(/Please enter your full name/i)).toBeInTheDocument();
+  });
+
+  it('blocks submission if honeypot is filled (Anti-Spam)', async () => {
+    render(<ContactForm lang={Language.EN} />);
+    
+    // Fill required fields
+    fireEvent.change(screen.getByPlaceholderText('John Doe'), { target: { value: 'Spam Bot' } });
+    fireEvent.change(screen.getByPlaceholderText('john@example.com'), { target: { value: 'bot@spam.com' } });
+    
+    // Fill invisible honeypot
+    const honeypot = screen.getByTestId('honeypot');
+    fireEvent.change(honeypot, { target: { value: 'I am a bot' } });
+
+    const submitBtn = screen.getByText('Send Message');
+    fireEvent.click(submitBtn);
+
+    // Fetch should NOT be called
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('submits successfully when valid', async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ success: true }),
+    });
+
+    render(<ContactForm lang={Language.EN} />);
+
+    // Fill Form
+    fireEvent.change(screen.getByPlaceholderText('John Doe'), { target: { value: 'Alice User' } });
+    fireEvent.change(screen.getByPlaceholderText('john@example.com'), { target: { value: 'alice@test.com' } });
+    fireEvent.change(screen.getByPlaceholderText('How can we help you?'), { target: { value: 'I need cloud services for my startup.' } });
+    
+    // Select Subject
+    const select = screen.getByRole('combobox');
+    fireEvent.change(select, { target: { value: 'IT' } });
+
+    // Check Captcha
+    const captcha = screen.getByLabelText('I am not a robot');
+    fireEvent.click(captcha);
+
+    // Submit
+    const submitBtn = screen.getByText('Send Message');
+    fireEvent.click(submitBtn);
+
+    // Verify API Call
+    await waitFor(() => {
+        expect(mockFetch).toHaveBeenCalledWith(
+            "https://formsubmit.co/ajax/contact@aalamine.com",
+            expect.objectContaining({
+                method: "POST",
+                body: expect.stringContaining("Alice User")
+            })
+        );
+    });
+
+    // Verify Success Message
+    expect(await screen.findByText("Message Sent")).toBeInTheDocument();
+  });
+
+  it('handles API errors gracefully', async () => {
+    mockFetch.mockRejectedValueOnce(new Error("Network fail"));
+
+    render(<ContactForm lang={Language.EN} />);
+
+    // Fill Form quickly
+    fireEvent.change(screen.getByPlaceholderText('John Doe'), { target: { value: 'Alice User' } });
+    fireEvent.change(screen.getByPlaceholderText('john@example.com'), { target: { value: 'alice@test.com' } });
+    fireEvent.change(screen.getByPlaceholderText('How can we help you?'), { target: { value: 'I need cloud services.' } });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'IT' } });
+    fireEvent.click(screen.getByLabelText('I am not a robot'));
+
+    fireEvent.click(screen.getByText('Send Message'));
+
+    // Verify Error Message
+    expect(await screen.findByText(/We're experiencing network issues/i)).toBeInTheDocument();
+  });
+});

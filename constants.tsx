@@ -246,16 +246,23 @@ export const ALAMINE_LOGO = (props: React.SVGProps<SVGSVGElement>) => (
 
 // Using diverse imagery with African American personas and tech contexts
 export const IMAGES = {
-  hero1: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1920', // Collaborative diverse team
-  hero2: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&q=80&w=1920', // Solar/Green Energy context
-  hero3: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1920', // Black woman presenting/tech
+  // Hero 1: African Tech Leadership / Modern Office
+  hero1: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1920', 
   
-  workplace: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800',
-  it: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800', // Black woman IT specialist
-  cloud: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800',
-  cyber: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800',
-  education: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&q=80&w=800', // Diverse classroom
-  energy: 'https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&q=80&w=800', // Solar roof
+  // Hero 2: Renewable Energy in Africa (Solar)
+  hero2: 'https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&q=80&w=1920',
   
-  about_us: 'https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&q=80&w=1000', // Diverse team meeting
+  // Hero 3: Black Woman in Tech (Keep existing, it's good)
+  hero3: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1920', 
+  
+  // Services
+  workplace: 'https://images.unsplash.com/photo-1504384308090-c54be3855091?auto=format&fit=crop&q=80&w=800', // Modern Diverse Workspace
+  it: 'https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&q=80&w=800', // Black man working on server/tech
+  cloud: 'https://images.unsplash.com/photo-1551739440-5dd934dbe48d?auto=format&fit=crop&q=80&w=800', // Abstract Tech
+  cyber: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800', // Cyber lock
+  education: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800', // African students
+  energy: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&q=80&w=800', // Wind/Solar general
+  
+  // About Us: Conakry/African City Vibe or Team
+  about_us: 'https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&fit=crop&q=80&w=1000', // Professional African Team
 };
