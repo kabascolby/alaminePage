@@ -246,10 +246,10 @@ export const ALAMINE_LOGO = (props: React.SVGProps<SVGSVGElement>) => (
 
 // Using diverse imagery with African American personas and tech contexts
 export const IMAGES = {
-  // Hero: use real, royalty-free photos with African/Guinea context
-  hero1: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80', // West Africa skyline/night city
-  hero2: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1920&q=80', // Solar installation
-  hero3: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80', // Collaborative workspace
+  // Hero: local photo assets for reliability
+  hero1: '/images/hero-1.jpg', // West Africa skyline/night city
+  hero2: '/images/hero-2.jpg', // Solar installation
+  hero3: '/images/hero-3.jpg', // Collaborative workspace
   
   // Services
   workplace: 'https://images.unsplash.com/photo-1593642532744-d377ab507dc8?auto=format&fit=crop&q=80&w=800', // Modern Tech Office
@@ -260,5 +260,5 @@ export const IMAGES = {
   energy: 'https://images.unsplash.com/photo-1566093097221-85652989c718?auto=format&fit=crop&q=80&w=800', // Solar Panels Low Angle
   
   // About Us
-  about_us: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80', // Diverse Team High Five
+  about_us: '/images/about-banner.jpg', // Diverse Team High Five
 };
