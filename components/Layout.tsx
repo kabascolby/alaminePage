@@ -146,7 +146,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
         {/* Mobile Nav Dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 shadow-2xl absolute w-full left-0 top-full flex flex-col z-40 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <div className="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 shadow-2xl fixed w-full left-0 top-[calc(var(--header-height,110px))] flex flex-col z-50 max-h-[calc(100vh-110px)] overflow-y-auto">
              {navItems.map((item) => (
               <button
                 key={item.id}
@@ -184,7 +184,7 @@ export const Layout: React.FC<LayoutProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="flex-grow">
+      <main className="flex-grow pt-[110px]">
         {children}
       </main>
 
