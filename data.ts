@@ -506,10 +506,10 @@ export const TEAM = {
     },
     {
       id: 'team4',
-      name: 'Jessica Martinez',
+      name: 'Adama Kone',
       role: 'Head of Workplace Solutions',
       bio: 'Commercial real estate strategist and office design specialist. 10 years creating innovative workspace solutions for Fortune 500 companies.',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=300'
+      image: '/images/adama-kone.jpeg'
     }
   ],
   [Language.FR]: [
@@ -536,10 +536,10 @@ export const TEAM = {
     },
     {
       id: 'team4',
-      name: 'Jessica Martinez',
+      name: 'Adama Kone',
       role: 'Responsable des Solutions de Lieu de Travail',
       bio: 'Stratège immobilier commercial et spécialiste de la conception de bureaux. 10 ans de création de solutions spatiales innovantes pour les sociétés Fortune 500.',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=300'
+      image: '/images/adama-kone.jpeg'
     }
   ]
 };
