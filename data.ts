@@ -4,8 +4,8 @@ import { Language } from './types';
 export const TESTIMONIALS = {
   [Language.EN]: [
     {
-      name: 'Mamadi Kourouma',
-      title: 'CEO, Kour Construction SARLU',
+      name: 'James Richardson',
+      title: 'PDG, TechVenture Inc.',
       image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150',
       quote: 'Alamine reduced our IT infrastructure costs by 42% in just 6 months. Their expertise bridging US standards with local execution is unmatched.',
       rating: 5
@@ -27,8 +27,8 @@ export const TESTIMONIALS = {
   ],
   [Language.FR]: [
     {
-      name: 'James Richardson',
-      title: 'PDG, TechVenture Inc.',
+      name: 'Mamadi Kourouma',
+      title: 'CEO, Kour Construction SARLU',
       image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150',
       quote: 'Alamine a réduit nos coûts d\'infrastructure informatique de 42% en seulement 6 mois. Leur expertise en bridging les normes US avec l\'exécution locale est inégalée.',
       rating: 5
@@ -485,10 +485,10 @@ export const TEAM = {
   [Language.EN]: [
     {
       id: 'team1',
-      name: 'Alamine Kaba',
+      name: 'Lamine Kaba',
       role: 'Founder & CEO',
       bio: 'Tech entrepreneur with 15+ years bridging US and West African markets. Stanford graduate. Passionate about sustainable energy and equitable tech access.',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300'
+      image: '/images/CEO.jpeg'
     },
     {
       id: 'team2',
@@ -515,10 +515,10 @@ export const TEAM = {
   [Language.FR]: [
     {
       id: 'team1',
-      name: 'Alamine Kaba',
+      name: 'Lamine Kaba',
       role: 'Fondateur et PDG',
       bio: 'Entrepreneur technologique avec 15+ ans de bridging entre les marchés américains et ouest-africains. Diplômé de Stanford. Passionné par l\'énergie durable et l\'accès technologique équitable.',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300'
+      image: '/images/CEO.jpeg'
     },
     {
       id: 'team2',
@@ -555,7 +555,7 @@ export const CONTACT_INFO = {
   },
   gn: {
     phone: '+224 622 555 123',
-    whatsapp: '+224 622 555 123',
+    whatsapp: '+224629732313',
     email: 'contact-gn@aalamine.com',
     address: 'Conakry, Guinea',
     hours: 'Mon-Fri: 9AM-6PM GMT'

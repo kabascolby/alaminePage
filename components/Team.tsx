@@ -33,7 +33,7 @@ export const Team: React.FC<TeamProps> = ({ lang }) => {
                   alt={member.name}
                   className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 backdrop-blur-sm">
                   <div className="text-white">
                     <p className="text-sm font-semibold mb-2">{lang === Language.EN ? 'Connect:' : 'Connecter:'}</p>
                     <div className="flex justify-center gap-3">
