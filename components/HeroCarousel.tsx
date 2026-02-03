@@ -12,40 +12,76 @@ interface HeroCarouselProps {
 export const HeroCarousel: React.FC<HeroCarouselProps> = ({ lang, onNavigate }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const slides = [
-    {
-      image: IMAGES.hero1,
-      title: lang === 'en' ? 'African‑Led IT & Cloud from Guinea' : 'IT & Cloud pilotés par l\'Afrique depuis la Guinée',
-      subtitle: lang === 'en' ? 'Enterprise-grade services from Conakry to Silicon Valley.' : 'Services de niveau entreprise de Conakry à la Silicon Valley.',
-      cta: lang === 'en' ? 'Talk to Our Guinea Team' : 'Parlez à notre équipe en Guinée',
-      link: PageRoute.CONTACT
-    },
-    {
-      image: IMAGES.hero2,
-      title: lang === 'en' ? 'Solar for West Africa, Real ROI' : 'Solaire pour l\'Afrique de l\'Ouest, ROI réel',
-      subtitle: lang === 'en' ? 'Permits, installation, monitoring—tailored for Guinea businesses.' : 'Permis, installation, suivi—adaptés aux entreprises guinéennes.',
-      cta: lang === 'en' ? 'Free Solar Assessment' : 'Évaluation solaire gratuite',
-      link: PageRoute.CONTACT
-    },
-    {
-      image: IMAGES.hero3,
-      title: lang === 'en' ? 'Modern Workspaces in Conakry' : 'Espaces de travail modernes à Conakry',
-      subtitle: lang === 'en' ? 'Flexible offices and collaboration spaces that grow with you.' : 'Bureaux flexibles et espaces collaboratifs qui évoluent avec vous.',
-      cta: lang === 'en' ? 'Explore Workspace Options' : 'Explorer les Options d\'Espace de Travail',
-      link: PageRoute.CONTACT
-    }
-  ];
+  // Process slides to resolve random images only on mount (or when slides change)
+  const [activeSlides, setActiveSlides] = useState<typeof slides>([]);
 
   useEffect(() => {
+    // Defines the content for each slide, resolving any arrays to a single random image
+    const resolvedSlides = [
+      {
+        image: Array.isArray(IMAGES.hero1) 
+          ? IMAGES.hero1[Math.floor(Math.random() * IMAGES.hero1.length)] 
+          : IMAGES.hero1,
+        title: lang === 'en' ? 'African‑Led IT & Cloud from Guinea' : 'IT & Cloud pilotés par l\'Afrique depuis la Guinée',
+        subtitle: lang === 'en' ? 'Enterprise-grade services from Conakry to Silicon Valley.' : 'Services de niveau entreprise de Conakry à la Silicon Valley.',
+        cta: lang === 'en' ? 'Talk to Our Guinea Team' : 'Parlez à notre équipe en Guinée',
+        link: PageRoute.CONTACT
+      },
+      {
+        // image: IMAGES.hero2,
+        // Select random image from array if provided
+        image: Array.isArray(IMAGES.hero2) 
+          ? IMAGES.hero2[Math.floor(Math.random() * IMAGES.hero2.length)] 
+          : IMAGES.hero2,
+        title: lang === 'en' ? 'Solar for West Africa, Real ROI' : 'Solaire pour l\'Afrique de l\'Ouest, ROI réel',
+        subtitle: lang === 'en' ? 'Permits, installation, monitoring—tailored for Guinea businesses.' : 'Permis, installation, suivi—adaptés aux entreprises guinéennes.',
+        cta: lang === 'en' ? 'Free Solar Assessment' : 'Évaluation solaire gratuite',
+        link: PageRoute.CONTACT
+      },
+      {
+        // Select random image from array if provided
+        image: Array.isArray(IMAGES.hero3) 
+          ? IMAGES.hero3[Math.floor(Math.random() * IMAGES.hero3.length)] 
+          : IMAGES.hero3,
+        title: lang === 'en' ? 'Modern Workspaces in Conakry' : 'Espaces de travail modernes à Conakry',
+        subtitle: lang === 'en' ? 'Flexible offices and collaboration spaces that grow with you.' : 'Bureaux flexibles et espaces collaboratifs qui évoluent avec vous.',
+        cta: lang === 'en' ? 'Explore Workspace Options' : 'Explorer les Options d\'Espace de Travail',
+        link: PageRoute.CONTACT
+      }
+    ];
+    setActiveSlides(resolvedSlides);
+
+    // Preload all images (including those in arrays) for cache performance
+    const preloadImages = () => {
+      const allImages = [
+        IMAGES.hero1, 
+        IMAGES.hero2, 
+        ...(Array.isArray(IMAGES.hero3) ? IMAGES.hero3 : [IMAGES.hero3])
+      ];
+      
+      allImages.forEach((src) => {
+        if (typeof src === 'string') {
+          const img = new Image();
+          img.src = src;
+        }
+      });
+    };
+    
+    preloadImages();
+  }, [lang]);
+
+  useEffect(() => {
+    if (activeSlides.length === 0) return;
+    
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
+      setCurrentSlide((prev) => (prev + 1) % activeSlides.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [activeSlides.length]);
 
   return (
     <div className="relative h-[85vh] w-full overflow-hidden bg-slate-900">
-      {slides.map((slide, index) => (
+      {activeSlides.map((slide, index) => (
         <div
           key={index}
           className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
@@ -79,7 +115,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ lang, onNavigate }) 
 
       {/* Indicators */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
-        {slides.map((_, index) => (
+        {activeSlides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}

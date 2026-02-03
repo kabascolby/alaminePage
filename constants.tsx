@@ -247,9 +247,21 @@ export const ALAMINE_LOGO = (props: React.SVGProps<SVGSVGElement>) => (
 // Using diverse imagery with African American personas and tech contexts
 export const IMAGES = {
   // Hero: local photo assets for reliability
-  hero1: '/images/hero-1.jpg', // West Africa skyline/night city
-  hero2: '/images/hero-2.jpg', // Solar installation
-  hero3: '/images/hero-3.jpg', // Collaborative workspace
+  hero1: [
+    '/images/hero-1.jpg',
+  ],
+  hero2: [
+    '/images/solar-alamine.png',
+    '/images/solar-home.jpg',
+    '/images/solar-office.jpg'
+  ],
+  // Solar installation
+  hero3: [
+    '/images/coworking-open.jpg',
+    '/images/coworking-meeting.jpg',
+    '/images/coworking-focus.jpg',
+    '/images/coworking-call.jpg'
+  ], // Collaborative workspace
   
   // Services: local photo assets for reliability
   workplace: '/images/workplace.jpg', // Modern Tech Office

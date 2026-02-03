@@ -499,10 +499,10 @@ export const TEAM = {
     },
     {
       id: 'team3',
-      name: 'Pierre Guéno',
+      name: 'Diop',
       role: 'Director of Energy Solutions',
       bio: 'Renewable energy expert with 12 years in solar installation and microgrids. Based in Guinea, deep knowledge of emerging market challenges.',
-      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300'
+      image: '/images/diop.png'
     },
     {
       id: 'team4',
@@ -529,10 +529,10 @@ export const TEAM = {
     },
     {
       id: 'team3',
-      name: 'Pierre Guéno',
+      name: 'Diop',
       role: 'Directeur des Solutions Énergétiques',
       bio: 'Expert en énergies renouvelables avec 12 ans d\'installation solaire et de microgrids. Basé en Guinée, connaissance approfondie des défis des marchés émergents.',
-      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300'
+      image: '/images/diop.png'
     },
     {
       id: 'team4',
