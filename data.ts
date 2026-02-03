@@ -487,7 +487,7 @@ export const TEAM = {
       id: 'team1',
       name: 'Lamine Kaba',
       role: 'Founder & CEO',
-      bio: 'Tech entrepreneur with 15+ years bridging US and West African markets. Stanford graduate. Passionate about sustainable energy and equitable tech access.',
+      bio: 'Tech entrepreneur with 15+ years bridging US and West African markets. Berkeley graduate. Passionate about sustainable energy and equitable tech access.',
       image: '/images/CEO.jpeg'
     },
     {
@@ -517,7 +517,7 @@ export const TEAM = {
       id: 'team1',
       name: 'Lamine Kaba',
       role: 'Fondateur et PDG',
-      bio: 'Entrepreneur technologique avec 15+ ans de bridging entre les marchés américains et ouest-africains. Diplômé de Stanford. Passionné par l\'énergie durable et l\'accès technologique équitable.',
+      bio: 'Entrepreneur technologique avec 15+ ans de bridging entre les marchés américains et ouest-africains. Diplômé de Berkeley. Passionné par l\'énergie durable et l\'accès technologique équitable.',
       image: '/images/CEO.jpeg'
     },
     {
