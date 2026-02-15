@@ -147,7 +147,7 @@ const AboutPage: React.FC<{ lang: Language }> = ({ lang }) => (
         </div>
         <div className="relative">
            <div className="absolute -top-4 -left-4 w-24 h-24 bg-energy-500 rounded-full opacity-20"></div>
-           <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" className="w-full rounded-xl shadow-2xl relative z-10" alt="Alamine team collaboration between US and Guinea offices" loading="lazy" />
+           <img src="/images/munching-with-friends.png" className="w-full rounded-xl shadow-2xl relative z-10 object-cover aspect-[4/3]" alt="Alamine team collaboration between US and Guinea offices" loading="lazy" />
         </div>
       </div>
     </div>
