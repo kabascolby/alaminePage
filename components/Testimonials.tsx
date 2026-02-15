@@ -10,7 +10,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
   const testimonials = TESTIMONIALS[lang];
 
   return (
-    <section className="py-14 md:py-24 bg-alamine-50 dark:bg-slate-900">
+    <section className="py-14 md:py-24 bg-white dark:bg-slate-950">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-alamine-900 dark:text-white mb-3 md:mb-4">
@@ -23,7 +23,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {testimonials.map((testimonial, idx) => (
-            <div key={idx} className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 md:p-8 hover:shadow-xl transition-shadow">
+            <div key={idx} className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 md:p-8 hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700">
               {/* Stars */}
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (

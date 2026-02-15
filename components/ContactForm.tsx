@@ -137,7 +137,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             value={formState.name}
             maxLength={100}
             onChange={e => setFormState({...formState, name: e.target.value})}
-            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
+            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="John Doe"
           />
         </div>
@@ -148,7 +148,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             value={formState.email}
             maxLength={150}
             onChange={e => setFormState({...formState, email: e.target.value})}
-            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
+            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="john@example.com"
           />
         </div>
@@ -164,14 +164,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             value={formState.phone}
             maxLength={25}
             onChange={e => setFormState({...formState, phone: e.target.value})}
-            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
+            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="+1..."
           />
         </div>
         <div>
           <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.subject']}</label>
           <select 
-             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all text-base"
+             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all text-base"
              value={formState.subject}
              onChange={e => setFormState({...formState, subject: e.target.value})}
           >
@@ -191,13 +191,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
           maxLength={2500}
           value={formState.message}
           onChange={e => setFormState({...formState, message: e.target.value})}
-          className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base"
+          className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base"
           placeholder={lang === Language.EN ? "How can we help you?" : "Comment pouvons-nous vous aider ?"}
         ></textarea>
       </div>
       
       {error && (
-          <div className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-sm rounded-sm border border-red-100 dark:border-red-900/50 flex flex-col gap-3">
+          <div className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 text-sm rounded-lg border border-red-100 dark:border-red-900/50 flex flex-col gap-3">
               <span className="font-medium">{error}</span>
               <a 
                 href={`mailto:contact@aalamine.com?subject=${encodeURIComponent(formState.subject || 'Website Inquiry')}&body=${encodeURIComponent(formState.message)}`}
@@ -209,7 +209,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
       )}
 
       <div className="flex flex-col sm:flex-row items-center gap-6 pt-2">
-         <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/80 rounded-sm border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+         <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
             <input 
               type="checkbox" 
               id="captcha" 

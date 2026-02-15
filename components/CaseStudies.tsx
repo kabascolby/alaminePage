@@ -25,14 +25,14 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ lang, onNavigate }) =>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {cases.map((caseStudy) => (
-            <div key={caseStudy.id} className="bg-slate-50 dark:bg-slate-900 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+            <div key={caseStudy.id} className="bg-slate-50 dark:bg-slate-900 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col">
               {/* Image */}
-              <div className="h-48 overflow-hidden">
+              <div className="h-48 sm:h-56 overflow-hidden">
                 <img src={caseStudy.image} alt={caseStudy.title} className="w-full h-full object-cover" />
               </div>
 
               {/* Content */}
-              <div className="p-6 space-y-4">
+              <div className="p-6 space-y-4 flex flex-col flex-1">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-bold uppercase text-energy-600 dark:text-energy-400">
                     {caseStudy.industry}
@@ -61,7 +61,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ lang, onNavigate }) =>
                   </p>
                 </div>
 
-                <Button variant="outline" className="w-full text-sm" onClick={() => onNavigate?.(PageRoute.CONTACT)}>
+                <Button variant="outline" className="w-full text-sm mt-auto" onClick={() => onNavigate?.(PageRoute.CONTACT)}>
                   {lang === Language.EN ? 'Read Full Case Study' : 'Lire l\'étude complète'}
                 </Button>
               </div>

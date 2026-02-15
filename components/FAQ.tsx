@@ -24,7 +24,7 @@ export const FAQComponent: React.FC<FAQProps> = ({ lang }) => {
 
         <div className="space-y-4">
           {faqs.map((faq) => (
-            <div key={faq.id} className="border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+            <div key={faq.id} className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
               {/* Question */}
               <button
                 onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
@@ -63,7 +63,7 @@ export const FAQComponent: React.FC<FAQProps> = ({ lang }) => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-10 md:mt-16 p-6 md:p-8 bg-alamine-50 dark:bg-slate-900 rounded-lg text-center">
+        <div className="mt-10 md:mt-16 p-6 md:p-8 bg-alamine-50 dark:bg-slate-900 rounded-xl text-center">
           <p className="text-slate-700 dark:text-slate-300 mb-4">
             {lang === Language.EN
               ? "Didn't find what you're looking for?"

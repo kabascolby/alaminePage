@@ -225,8 +225,8 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
         {/* Main Chat Window */}
         <div 
           className={`
-            transition-all duration-300 ease-out origin-bottom-right pointer-events-auto
-            ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-90 opacity-0 translate-y-10 pointer-events-none'}
+            transition-all duration-300 ease-out origin-bottom-right
+            ${isOpen ? 'pointer-events-auto scale-100 opacity-100 translate-y-0' : 'pointer-events-none scale-90 opacity-0 translate-y-10'}
             bg-white dark:bg-slate-900 
             w-[90vw] sm:w-96 h-[500px] sm:h-[600px] max-h-[80vh]
             rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-800
@@ -249,7 +249,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
             </div>
             <button 
                 onClick={() => setIsOpen(false)}
-                className="text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors"
+                className="text-white/80 hover:text-white p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
             >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -321,7 +321,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
                         rows={2}
                         autoFocus
                     />
-                    <button type="submit" className="bg-green-600 text-white py-2 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
+                    <button type="submit" className="bg-green-600 text-white py-3 min-h-[44px] rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
                         {t.send}
                     </button>
                  </form>
@@ -357,7 +357,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
                         <button 
                             type="button" 
                             onClick={() => handleContactSubmit('Guest', '')}
-                            className="px-4 py-2 text-slate-500 text-xs hover:bg-slate-100 rounded-xl"
+                            className="px-4 py-3 min-h-[44px] text-slate-500 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl"
                         >
                             {t.skip}
                         </button>

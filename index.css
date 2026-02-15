@@ -6,9 +6,12 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Improved touch targets for mobile */
+/* Improved touch targets for mobile — applied only to primary interactive elements.
+   Inline links, carousel dots, and small toggles are excluded to prevent layout breakage.
+   Components handle their own touch targets via Tailwind utilities. */
 @media (max-width: 768px) {
-  button, a, select, input, textarea {
+  /* Form inputs and textareas always need 44px touch targets */
+  select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), textarea {
     min-height: 44px;
   }
 }

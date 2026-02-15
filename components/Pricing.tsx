@@ -38,7 +38,7 @@ export const Pricing: React.FC<PricingProps> = ({ lang, onNavigate }) => {
                 {service.tiers.map((tier, idx) => (
                   <div
                     key={idx}
-                    className={`relative rounded-lg shadow-lg overflow-hidden transition-transform hover:scale-105 ${
+                    className={`relative rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-xl flex flex-col ${
                       tier.popular
                         ? 'ring-2 ring-energy-500 bg-gradient-to-br from-energy-50 to-energy-100/50 dark:from-energy-950/50 dark:to-slate-900'
                         : 'bg-white dark:bg-slate-800'
@@ -51,7 +51,7 @@ export const Pricing: React.FC<PricingProps> = ({ lang, onNavigate }) => {
                       </div>
                     )}
 
-                    <div className="p-6 md:p-8">
+                    <div className="p-6 md:p-8 flex flex-col flex-1">
                       {/* Tier Name */}
                       <h4 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                         {tier.name}
@@ -68,7 +68,7 @@ export const Pricing: React.FC<PricingProps> = ({ lang, onNavigate }) => {
                       </div>
 
                       {/* Features */}
-                      <ul className="space-y-3 mb-8">
+                      <ul className="space-y-3 mb-8 flex-1">
                         {tier.features.map((feature, featureIdx) => (
                           <li key={featureIdx} className="flex items-center gap-3">
                             <span className="w-2 h-2 rounded-full bg-energy-500 flex-shrink-0"></span>
@@ -93,7 +93,7 @@ export const Pricing: React.FC<PricingProps> = ({ lang, onNavigate }) => {
               </div>
 
               {/* ROI Info */}
-              <div className="mt-8 p-6 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="mt-8 p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                 <p className="text-center text-slate-700 dark:text-slate-300">
                   <span className="font-bold text-alamine-900 dark:text-white">
                     {lang === Language.EN ? 'Average ROI: ' : 'ROI Moyen: '}

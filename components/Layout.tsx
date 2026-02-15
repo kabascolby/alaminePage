@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Language, PageRoute, Theme } from '../types';
-import { TEXTS, IMAGES } from '../constants';
+import { TEXTS } from '../constants';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { WhatsAppWidget } from './WhatsAppWidget';
 import { CONTACT_INFO } from '../data';
@@ -149,7 +149,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
         {/* Mobile Nav Dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 shadow-2xl fixed w-full left-0 top-[calc(var(--header-height,110px))] flex flex-col z-50 max-h-[calc(100vh-110px)] overflow-y-auto">
+          <div className="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 shadow-2xl absolute top-full left-0 w-full flex flex-col z-50 max-h-[70vh] overflow-y-auto">
              {navItems.map((item) => (
               <button
                 key={item.id}
@@ -209,7 +209,7 @@ export const Layout: React.FC<LayoutProps> = ({
                    ? 'Technology & energy solutions bridging California and West Africa.'
                    : 'Solutions technologiques & énergétiques reliant la Californie et l\'Afrique de l\'Ouest.'}
                </p>
-               <div className="space-y-3 text-sm">
+               <address className="space-y-3 text-sm not-italic">
                  <p className="flex items-start gap-3">
                    <svg className="w-4 h-4 text-energy-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                    <span>{TEXTS[lang]['footer.loc.us']}<br/>California, USA</span>
@@ -218,36 +218,38 @@ export const Layout: React.FC<LayoutProps> = ({
                    <svg className="w-4 h-4 text-energy-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                    <span>{TEXTS[lang]['footer.loc.gn']}<br/>Conakry, Guinea</span>
                  </p>
-               </div>
+               </address>
             </div>
             
             {/* Services column */}
-            <div>
+            <nav aria-label="Footer services navigation">
               <h4 className="text-white font-bold mb-5 uppercase text-xs tracking-widest after:content-[''] after:block after:w-8 after:h-0.5 after:bg-energy-500 after:mt-2">Services</h4>
               <ul className="space-y-1 text-sm">
-                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-2 block w-full text-left">Workplace Solutions</button></li>
-                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-2 block w-full text-left">Global IT & Cloud</button></li>
-                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-2 block w-full text-left">Cybersecurity</button></li>
-                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-2 block w-full text-left">Renewable Energy</button></li>
+                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-3 min-h-[44px] block w-full text-left">Workplace Solutions</button></li>
+                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-3 min-h-[44px] block w-full text-left">Global IT & Cloud</button></li>
+                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-3 min-h-[44px] block w-full text-left">Cybersecurity</button></li>
+                <li><button onClick={() => onNavigate(PageRoute.WHAT_WE_DO)} className="hover:text-energy-400 transition-colors py-3 min-h-[44px] block w-full text-left">Renewable Energy</button></li>
               </ul>
-            </div>
+            </nav>
 
             {/* Company column */}
-            <div>
+            <nav aria-label="Footer company navigation">
               <h4 className="text-white font-bold mb-5 uppercase text-xs tracking-widest after:content-[''] after:block after:w-8 after:h-0.5 after:bg-energy-500 after:mt-2">Company</h4>
               <ul className="space-y-1 text-sm">
-                <li><button onClick={() => onNavigate(PageRoute.WHO_WE_ARE)} className="hover:text-energy-400 transition-colors py-2 block w-full text-left">{TEXTS[lang]['nav.who_we_are']}</button></li>
-                <li><button onClick={() => onNavigate(PageRoute.CONTACT)} className="hover:text-energy-400 transition-colors py-2 block w-full text-left">{TEXTS[lang]['nav.contact']}</button></li>
+                <li><button onClick={() => onNavigate(PageRoute.WHO_WE_ARE)} className="hover:text-energy-400 transition-colors py-3 min-h-[44px] block w-full text-left">{TEXTS[lang]['nav.who_we_are']}</button></li>
+                <li><button onClick={() => onNavigate(PageRoute.CONTACT)} className="hover:text-energy-400 transition-colors py-3 min-h-[44px] block w-full text-left">{TEXTS[lang]['nav.contact']}</button></li>
               </ul>
-            </div>
+            </nav>
 
             {/* Connect column */}
             <div>
                <h4 className="text-white font-bold mb-5 uppercase text-xs tracking-widest after:content-[''] after:block after:w-8 after:h-0.5 after:bg-energy-500 after:mt-2">Connect</h4>
-               <a href="mailto:solutions@aalamine.com" className="text-sm hover:text-energy-400 transition-colors block mb-5">solutions@aalamine.com</a>
+               <address className="not-italic">
+                 <a href="mailto:solutions@aalamine.com" className="text-sm hover:text-energy-400 transition-colors block mb-5 py-2 min-h-[44px] inline-flex items-center">solutions@aalamine.com</a>
+               </address>
                <div className="flex gap-3">
-                 <a href="https://www.linkedin.com/company/alamine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-energy-600 transition-all duration-200 cursor-pointer text-sm font-bold text-slate-300 hover:text-white" aria-label="LinkedIn">In</a>
-                 <a href="https://x.com/alamine" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-energy-600 transition-all duration-200 cursor-pointer text-sm font-bold text-slate-300 hover:text-white" aria-label="X (Twitter)">X</a>
+                 <a href="https://www.linkedin.com/company/alamine" target="_blank" rel="noopener noreferrer" className="w-11 h-11 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-energy-600 transition-all duration-200 cursor-pointer text-sm font-bold text-slate-300 hover:text-white" aria-label="LinkedIn">In</a>
+                 <a href="https://x.com/alamine" target="_blank" rel="noopener noreferrer" className="w-11 h-11 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-energy-600 transition-all duration-200 cursor-pointer text-sm font-bold text-slate-300 hover:text-white" aria-label="X (Twitter)">X</a>
                </div>
             </div>
           </div>

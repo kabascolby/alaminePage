@@ -23,18 +23,19 @@ export const Team: React.FC<TeamProps> = ({ lang }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {team.map((member) => (
             <div key={member.id} className="text-center group">
               {/* Image */}
-              <div className="relative mb-4 md:mb-6 overflow-hidden rounded-lg shadow-lg">
+              <div className="relative mb-4 md:mb-6 overflow-hidden rounded-xl shadow-lg">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-56 sm:h-64 object-cover object-center group-hover:scale-110 transition-transform duration-300"
+                  className="w-full h-60 sm:h-64 md:h-72 object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-300 flex items-end justify-center p-6 backdrop-blur-sm">
-                  <a href="mailto:contact@aalamine.com" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-energy-400 transition-colors">
+                {/* Desktop: show on hover. Mobile: always visible for touch access */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 pointer-events-auto transition-opacity duration-300 flex items-end justify-center p-4 md:p-6">
+                  <a href="mailto:contact@aalamine.com" className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-white hover:text-energy-400 active:text-energy-300 transition-colors min-h-[44px] px-4">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                     {lang === Language.EN ? 'Get in Touch' : 'Nous Contacter'}
                   </a>
@@ -58,7 +59,7 @@ export const Team: React.FC<TeamProps> = ({ lang }) => {
         </div>
 
         {/* Hiring */}
-        <div className="mt-10 md:mt-16 p-6 md:p-8 bg-white dark:bg-slate-800 rounded-lg text-center border border-slate-200 dark:border-slate-700">
+        <div className="mt-10 md:mt-16 p-6 md:p-8 bg-white dark:bg-slate-800 rounded-xl text-center border border-slate-200 dark:border-slate-700">
           <h3 className="text-xl md:text-2xl font-bold text-alamine-900 dark:text-white mb-2">
             {lang === Language.EN ? 'Join Our Team' : 'Rejoignez Notre Équipe'}
           </h3>
@@ -69,7 +70,7 @@ export const Team: React.FC<TeamProps> = ({ lang }) => {
           </p>
           <a
             href="mailto:careers@aalamine.com"
-            className="inline-block px-6 py-3 min-h-[44px] bg-energy-500 text-white font-semibold rounded-sm hover:bg-energy-600 transition-colors leading-tight flex items-center justify-center"
+            className="inline-block px-6 py-3 min-h-[44px] bg-energy-500 text-white font-semibold rounded-lg hover:bg-energy-600 transition-colors leading-tight flex items-center justify-center"
           >
             {lang === Language.EN ? 'View Open Positions' : 'Voir les Positions Ouvertes'}
           </a>

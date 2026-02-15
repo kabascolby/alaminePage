@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Layout } from './components/Layout';
-import { Button } from './components/Button';
 import { HeroCarousel } from './components/HeroCarousel';
 import { Testimonials } from './components/Testimonials';
 import { CaseStudies } from './components/CaseStudies';
@@ -11,6 +10,34 @@ import { DownloadResource } from './components/DownloadResource';
 import { ContactForm } from './components/ContactForm';
 import { Language, PageRoute, Theme } from './types';
 import { TEXTS, IMAGES } from './constants';
+
+// --- SEO: Page title map for dynamic document.title ---
+const PAGE_TITLES: Record<PageRoute, Record<Language, string>> = {
+  [PageRoute.HOME]: {
+    [Language.EN]: 'Alamine | IT Solutions, Solar Energy & Cloud Services — California & Guinea',
+    [Language.FR]: 'Alamine | Solutions IT, Énergie Solaire & Cloud — Californie & Guinée',
+  },
+  [PageRoute.WHO_WE_ARE]: {
+    [Language.EN]: 'About Us — Alamine | Our Global Footprint in Tech & Energy',
+    [Language.FR]: 'Qui sommes-nous — Alamine | Notre Empreinte Mondiale Tech & Énergie',
+  },
+  [PageRoute.WHAT_WE_DO]: {
+    [Language.EN]: 'Our Services — Alamine | IT, Cloud, Solar Energy & Cybersecurity',
+    [Language.FR]: 'Nos Services — Alamine | IT, Cloud, Énergie Solaire & Cybersécurité',
+  },
+  [PageRoute.CONTACT]: {
+    [Language.EN]: 'Contact Us — Alamine | Get a Free IT & Solar Consultation',
+    [Language.FR]: 'Contactez-nous — Alamine | Consultation IT & Solaire Gratuite',
+  },
+  [PageRoute.PRICING]: {
+    [Language.EN]: 'Pricing — Alamine | Transparent IT & Energy Pricing',
+    [Language.FR]: 'Tarifs — Alamine | Tarifs IT & Énergie Transparents',
+  },
+  [PageRoute.CAREERS]: {
+    [Language.EN]: 'Careers — Alamine | Join Our Global Team',
+    [Language.FR]: 'Carrières — Alamine | Rejoignez Notre Équipe Mondiale',
+  },
+};
 
 // --- Page Components ---
 
@@ -52,9 +79,9 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
               { title: 'serv.edu.title', desc: 'serv.edu.desc', img: IMAGES.education },
               { title: 'serv.energy.title', desc: 'serv.energy.desc', img: IMAGES.energy },
             ].map((item, i) => (
-              <button key={i} className="group bg-white dark:bg-slate-800 rounded-sm shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-energy-500 text-left w-full border-none p-0" onClick={() => navigate(PageRoute.WHAT_WE_DO)}>
+              <button key={i} className="group bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-energy-500 text-left w-full border-none p-0 hover:-translate-y-1" onClick={() => navigate(PageRoute.WHAT_WE_DO)}>
                 <div className="h-40 sm:h-48 overflow-hidden">
-                  <img src={item.img} alt={TEXTS[lang][item.title]} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <img src={item.img} alt={TEXTS[lang][item.title]} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
                 </div>
                 <div className="p-4 sm:p-6">
                   <h3 className="text-lg sm:text-xl font-bold text-alamine-900 dark:text-white mb-2">{TEXTS[lang][item.title]}</h3>
@@ -92,7 +119,7 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
 const AboutPage: React.FC<{ lang: Language }> = ({ lang }) => (
   <div className="animate-fadeIn pt-16 md:pt-20">
     <div className="bg-alamine-900 py-16 md:py-24 relative overflow-hidden">
-      <img src={IMAGES.about_us} className="absolute inset-0 w-full h-full object-cover opacity-20" alt="Team" />
+      <img src={IMAGES.about_us} className="absolute inset-0 w-full h-full object-cover opacity-20" alt="Alamine global team collaborating across California and Guinea" loading="lazy" />
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 md:mb-6 border-l-8 border-energy-500 pl-4 md:pl-6">{TEXTS[lang]['about.title']}</h1>
         <p className="text-lg md:text-xl text-alamine-100 max-w-2xl pl-4 md:pl-6">{TEXTS[lang]['about.subtitle']}</p>
@@ -102,25 +129,25 @@ const AboutPage: React.FC<{ lang: Language }> = ({ lang }) => (
     <div className="container mx-auto px-4 sm:px-6 py-12 md:py-20">
       <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
         <div>
-           <h3 className="text-xl md:text-2xl font-bold text-alamine-900 dark:text-white mb-4 md:mb-6 uppercase tracking-wider">{TEXTS[lang]['about.story.title']}</h3>
+           <h2 className="text-xl md:text-2xl font-bold text-alamine-900 dark:text-white mb-4 md:mb-6 uppercase tracking-wider">{TEXTS[lang]['about.story.title']}</h2>
            <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-4 md:mb-6">
              {TEXTS[lang]['about.desc']}
            </p>
            
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-              <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded border-l-4 border-alamine-500">
-                 <h4 className="font-bold text-alamine-900 dark:text-white mb-2">{TEXTS[lang]['about.hq.title']}</h4>
+              <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-lg border-l-4 border-alamine-500">
+                 <h3 className="font-bold text-alamine-900 dark:text-white mb-2">{TEXTS[lang]['about.hq.title']}</h3>
                  <p className="text-sm text-slate-600 dark:text-slate-400">{TEXTS[lang]['about.hq.desc']}</p>
               </div>
-              <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded border-l-4 border-energy-500">
-                 <h4 className="font-bold text-alamine-900 dark:text-white mb-2">{TEXTS[lang]['about.gn.title']}</h4>
+              <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-lg border-l-4 border-energy-500">
+                 <h3 className="font-bold text-alamine-900 dark:text-white mb-2">{TEXTS[lang]['about.gn.title']}</h3>
                  <p className="text-sm text-slate-600 dark:text-slate-400">{TEXTS[lang]['about.gn.desc']}</p>
               </div>
            </div>
         </div>
         <div className="relative">
            <div className="absolute -top-4 -left-4 w-24 h-24 bg-energy-500 rounded-full opacity-20"></div>
-           <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" className="w-full rounded shadow-2xl relative z-10" alt="Collaboration" />
+           <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" className="w-full rounded-xl shadow-2xl relative z-10" alt="Alamine team collaboration between US and Guinea offices" loading="lazy" />
         </div>
       </div>
     </div>
@@ -220,12 +247,12 @@ const ServicesPage: React.FC<{ lang: Language }> = ({ lang }) => {
              {services.map((service, idx) => (
                <div key={service.id} className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${idx % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
                   <div className="w-full md:w-1/2">
-                    <div className="relative h-56 sm:h-72 md:h-80 rounded-sm overflow-hidden shadow-xl group">
-                       <img src={service.img} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div className="relative h-56 sm:h-72 md:h-80 rounded-xl overflow-hidden shadow-xl group">
+                       <img src={service.img} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
                     </div>
                   </div>
-                  <div className="w-full md:w-1/2 space-y-4 md:space-y-6">
+                  <div className="w-full md:w-1/2 space-y-4 md:space-y-6 border-t-2 border-energy-500/20 md:border-t-0 pt-4 md:pt-0">
                      <div className="w-16 h-1 bg-energy-500"></div>
                      <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{service.title}</h2>
                      <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">{service.desc}</p>
@@ -249,8 +276,8 @@ const ServicesPage: React.FC<{ lang: Language }> = ({ lang }) => {
 
 const ContactPage: React.FC<{ lang: Language }> = ({ lang }) => {
   return (
-    <div className="animate-fadeIn pt-16 md:pt-20 bg-gray-50 dark:bg-slate-950 min-h-screen">
-      <div className="bg-alamine-900 h-64 sm:h-80 w-full absolute top-0 left-0 z-0">
+    <div className="animate-fadeIn pt-16 md:pt-20 bg-gray-50 dark:bg-slate-950 min-h-screen relative">
+      <div className="bg-alamine-900 h-96 sm:h-[28rem] w-full absolute top-0 left-0 z-0">
         <div className="absolute inset-0 bg-black/30"></div>
       </div>
       
@@ -260,40 +287,40 @@ const ContactPage: React.FC<{ lang: Language }> = ({ lang }) => {
           <p className="text-lg md:text-xl opacity-90">{TEXTS[lang]['contact.desc']}</p>
         </div>
 
-        <div className="max-w-5xl mx-auto bg-white dark:bg-slate-900 rounded-sm shadow-2xl overflow-hidden flex flex-col md:flex-row">
+        <div className="max-w-5xl mx-auto bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
           {/* Sidebar */}
           <div className="md:w-5/12 p-6 sm:p-8 md:p-10 bg-alamine-800 text-white">
-             <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 border-b border-alamine-600 pb-4">{TEXTS[lang]['contact.get_in_touch']}</h3>
+             <h2 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 border-b border-alamine-600 pb-4">{TEXTS[lang]['contact.get_in_touch']}</h2>
              <div className="space-y-8">
                 <div className="flex gap-4">
-                   <div className="w-10 h-10 bg-alamine-700 rounded-sm flex items-center justify-center shrink-0">
+                   <div className="w-10 h-10 bg-alamine-700 rounded-lg flex items-center justify-center shrink-0">
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
                    </div>
                    <div>
-                      <h5 className="font-bold text-energy-400 mb-1">{TEXTS[lang]['contact.office.us']}</h5>
+                      <h3 className="font-bold text-energy-400 mb-1">{TEXTS[lang]['contact.office.us']}</h3>
                       <p className="text-slate-300 text-sm">{TEXTS[lang]['contact.office.us.addr']}</p>
                    </div>
                 </div>
                 <div className="flex gap-4">
-                   <div className="w-10 h-10 bg-alamine-700 rounded-sm flex items-center justify-center shrink-0">
+                   <div className="w-10 h-10 bg-alamine-700 rounded-lg flex items-center justify-center shrink-0">
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
                    </div>
                    <div>
-                      <h5 className="font-bold text-energy-400 mb-1">{TEXTS[lang]['contact.office.gn']}</h5>
+                      <h3 className="font-bold text-energy-400 mb-1">{TEXTS[lang]['contact.office.gn']}</h3>
                       <p className="text-slate-300 text-sm">{TEXTS[lang]['contact.office.gn.addr']}</p>
                    </div>
                 </div>
                 <div className="flex gap-4">
-                   <div className="w-10 h-10 bg-alamine-700 rounded-sm flex items-center justify-center shrink-0">
+                   <div className="w-10 h-10 bg-alamine-700 rounded-lg flex items-center justify-center shrink-0">
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                    </div>
                    <div>
-                      <h5 className="font-bold text-energy-400 mb-1">{TEXTS[lang]['contact.email']}</h5>
+                      <h3 className="font-bold text-energy-400 mb-1">{TEXTS[lang]['contact.email']}</h3>
                       <p className="text-slate-300 text-sm">contact@aalamine.com</p>
                    </div>
                 </div>
              </div>
-             <div className="mt-8 md:mt-12 p-4 bg-alamine-900/50 rounded-sm border border-alamine-700">
+             <div className="mt-8 md:mt-12 p-4 bg-alamine-900/50 rounded-lg border border-alamine-700">
                <p className="text-xs opacity-80 italic leading-relaxed">
                  {TEXTS[lang]['contact.response_time']}
                </p>
@@ -366,6 +393,21 @@ function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // SEO: Dynamic document title and meta description per page
+  useEffect(() => {
+    const titleMap = PAGE_TITLES[currentPage] || PAGE_TITLES[PageRoute.HOME];
+    document.title = titleMap[lang];
+
+    // Update canonical URL
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `https://aalamine.com${currentPage === PageRoute.HOME ? '' : '/#' + currentPage}`;
+    }
+
+    // Update html lang attribute
+    document.documentElement.lang = lang;
+  }, [currentPage, lang]);
 
   const toggleTheme = () => {
     setTheme(prev => prev === Theme.LIGHT ? Theme.DARK : Theme.LIGHT);

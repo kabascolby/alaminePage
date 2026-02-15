@@ -70,7 +70,7 @@ export const DownloadResource: React.FC<DownloadResourceProps> = ({ lang }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
           {resources.map((resource) => (
-            <div key={resource.id} className="bg-white/10 backdrop-blur-sm rounded-lg p-6 md:p-8 border border-white/20 hover:border-energy-400 transition-colors">
+            <div key={resource.id} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 md:p-8 border border-white/20 hover:border-energy-400 transition-all duration-300 hover:bg-white/[0.15]">
               <div className="text-4xl mb-4">{resource.icon}</div>
               <h3 className="text-xl font-bold mb-2">{resource.title}</h3>
               <p className="text-alamine-100 text-sm mb-6">{resource.description}</p>
