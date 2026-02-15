@@ -220,12 +220,12 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
   return (
     <>
       {/* Floating Button with Premium Pulse */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 font-sans">
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 font-sans pointer-events-none">
         
         {/* Main Chat Window */}
         <div 
           className={`
-            transition-all duration-300 ease-out origin-bottom-right
+            transition-all duration-300 ease-out origin-bottom-right pointer-events-auto
             ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-90 opacity-0 translate-y-10 pointer-events-none'}
             bg-white dark:bg-slate-900 
             w-[90vw] sm:w-96 h-[500px] sm:h-[600px] max-h-[80vh]
@@ -396,7 +396,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
             localStorage.setItem('wa_badge_seen', 'true');
           }}
           className={`
-            relative z-50 
+            relative z-50 pointer-events-auto
             w-16 h-16 rounded-full 
             flex items-center justify-center 
             shadow-2xl transition-all duration-300
