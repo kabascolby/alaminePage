@@ -18,13 +18,13 @@ describe('ContactForm Component', () => {
   it('renders correctly with English labels', () => {
     render(<ContactForm lang={Language.EN} />);
     expect(screen.getByPlaceholderText('John Doe')).toBeInTheDocument();
-    expect(screen.getByText('Send Message')).toBeInTheDocument();
+    expect(screen.getByText('Request My Free Consultation')).toBeInTheDocument();
   });
 
   it('shows validation error when submitting empty form', async () => {
     render(<ContactForm lang={Language.EN} />);
     
-    const submitBtn = screen.getByText('Send Message');
+    const submitBtn = screen.getByText('Request My Free Consultation');
     fireEvent.click(submitBtn);
 
     // Should show error message
@@ -42,7 +42,7 @@ describe('ContactForm Component', () => {
     const honeypot = screen.getByTestId('honeypot');
     fireEvent.change(honeypot, { target: { value: 'I am a bot' } });
 
-    const submitBtn = screen.getByText('Send Message');
+    const submitBtn = screen.getByText('Request My Free Consultation');
     fireEvent.click(submitBtn);
 
     // Fetch should NOT be called
@@ -71,7 +71,7 @@ describe('ContactForm Component', () => {
     fireEvent.click(captcha);
 
     // Submit
-    const submitBtn = screen.getByText('Send Message');
+    const submitBtn = screen.getByText('Request My Free Consultation');
     fireEvent.click(submitBtn);
 
     // Verify API Call
@@ -86,7 +86,7 @@ describe('ContactForm Component', () => {
     });
 
     // Verify Success Message
-    expect(await screen.findByText("Message Sent")).toBeInTheDocument();
+    expect(await screen.findByText("Message Sent!")).toBeInTheDocument();
   });
 
   it('handles API errors gracefully', async () => {
@@ -101,7 +101,7 @@ describe('ContactForm Component', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'IT' } });
     fireEvent.click(screen.getByLabelText('I am not a robot'));
 
-    fireEvent.click(screen.getByText('Send Message'));
+    fireEvent.click(screen.getByText('Request My Free Consultation'));
 
     // Verify Error Message
     expect(await screen.findByText(/We're experiencing network issues/i)).toBeInTheDocument();
