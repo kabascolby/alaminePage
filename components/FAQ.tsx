@@ -11,13 +11,13 @@ export const FAQComponent: React.FC<FAQProps> = ({ lang }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <section className="py-24 bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-alamine-900 dark:text-white mb-4">
+    <section className="py-14 md:py-24 bg-white dark:bg-slate-950">
+      <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-alamine-900 dark:text-white mb-3 md:mb-4">
             {lang === Language.EN ? 'Frequently Asked Questions' : 'Questions Fréquemment Posées'}
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300">
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300">
             {lang === Language.EN ? 'Everything you need to know about our services' : 'Tout ce que vous devez savoir sur nos services'}
           </p>
         </div>
@@ -28,9 +28,9 @@ export const FAQComponent: React.FC<FAQProps> = ({ lang }) => {
               {/* Question */}
               <button
                 onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
-                className="w-full p-6 text-left bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-between"
+                className="w-full p-4 sm:p-6 text-left bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-between gap-4 min-h-[56px]"
               >
-                <span className="text-lg font-semibold text-slate-900 dark:text-white">
+                <span className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
                   {faq.question}
                 </span>
                 <svg
@@ -52,7 +52,7 @@ export const FAQComponent: React.FC<FAQProps> = ({ lang }) => {
 
               {/* Answer */}
               {openId === faq.id && (
-                <div className="p-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-700 animate-fadeIn">
+                <div className="p-4 sm:p-6 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-700 animate-fadeIn">
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
                     {faq.answer}
                   </p>
@@ -63,7 +63,7 @@ export const FAQComponent: React.FC<FAQProps> = ({ lang }) => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 p-8 bg-alamine-50 dark:bg-slate-900 rounded-lg text-center">
+        <div className="mt-10 md:mt-16 p-6 md:p-8 bg-alamine-50 dark:bg-slate-900 rounded-lg text-center">
           <p className="text-slate-700 dark:text-slate-300 mb-4">
             {lang === Language.EN
               ? "Didn't find what you're looking for?"

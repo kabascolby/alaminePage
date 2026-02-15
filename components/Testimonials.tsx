@@ -10,20 +10,20 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ lang }) => {
   const testimonials = TESTIMONIALS[lang];
 
   return (
-    <section className="py-24 bg-alamine-50 dark:bg-slate-900">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-alamine-900 dark:text-white mb-4">
+    <section className="py-14 md:py-24 bg-alamine-50 dark:bg-slate-900">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-alamine-900 dark:text-white mb-3 md:mb-4">
             {lang === Language.EN ? 'What Our Clients Say' : 'Ce Que Disent Nos Clients'}
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300">
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300">
             {lang === Language.EN ? 'Real results from real businesses' : 'Résultats réels d\'entreprises réelles'}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {testimonials.map((testimonial, idx) => (
-            <div key={idx} className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow">
+            <div key={idx} className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 md:p-8 hover:shadow-xl transition-shadow">
               {/* Stars */}
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (

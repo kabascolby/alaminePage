@@ -1,28 +1,29 @@
 import React from 'react';
-import { Language } from '../types';
+import { Language, PageRoute } from '../types';
 import { CASE_STUDIES } from '../data';
 import { Button } from './Button';
 
 interface CaseStudiesProps {
   lang: Language;
+  onNavigate?: (page: PageRoute) => void;
 }
 
-export const CaseStudies: React.FC<CaseStudiesProps> = ({ lang }) => {
+export const CaseStudies: React.FC<CaseStudiesProps> = ({ lang, onNavigate }) => {
   const cases = CASE_STUDIES[lang];
 
   return (
-    <section className="py-24 bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-alamine-900 dark:text-white mb-4">
+    <section className="py-14 md:py-24 bg-white dark:bg-slate-950">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-alamine-900 dark:text-white mb-3 md:mb-4">
             {lang === Language.EN ? 'Success Stories' : 'Histoires de Réussite'}
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300">
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300">
             {lang === Language.EN ? 'Real-world solutions delivering measurable results' : 'Solutions réelles livrant des résultats mesurables'}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {cases.map((caseStudy) => (
             <div key={caseStudy.id} className="bg-slate-50 dark:bg-slate-900 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
               {/* Image */}
@@ -60,7 +61,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ lang }) => {
                   </p>
                 </div>
 
-                <Button variant="outline" className="w-full text-sm">
+                <Button variant="outline" className="w-full text-sm" onClick={() => onNavigate?.(PageRoute.CONTACT)}>
                   {lang === Language.EN ? 'Read Full Case Study' : 'Lire l\'étude complète'}
                 </Button>
               </div>

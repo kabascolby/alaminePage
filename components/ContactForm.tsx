@@ -117,7 +117,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
   }
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
+    <form className="space-y-5 md:space-y-6" onSubmit={handleSubmit}>
       <input 
         type="text" 
         name="honeypot" 
@@ -129,34 +129,34 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
         autoComplete="off" 
       />
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{TEXTS[lang]['contact.form.name']}</label>
+          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.name']}</label>
           <input 
             type="text" 
             value={formState.name}
             maxLength={100}
             onChange={e => setFormState({...formState, name: e.target.value})}
-            className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400" 
+            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="John Doe"
           />
         </div>
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{TEXTS[lang]['contact.form.email']}</label>
+          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.email']}</label>
           <input 
             type="email" 
             value={formState.email}
             maxLength={150}
             onChange={e => setFormState({...formState, email: e.target.value})}
-            className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400" 
+            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="john@example.com"
           />
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
          <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">
+          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">
               {lang === Language.EN ? "Phone (Optional)" : "Tél. (Optionnel)"}
           </label>
           <input 
@@ -164,14 +164,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             value={formState.phone}
             maxLength={25}
             onChange={e => setFormState({...formState, phone: e.target.value})}
-            className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400" 
+            className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="+1..."
           />
         </div>
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{TEXTS[lang]['contact.form.subject']}</label>
+          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.subject']}</label>
           <select 
-             className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all"
+             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all text-base"
              value={formState.subject}
              onChange={e => setFormState({...formState, subject: e.target.value})}
           >
@@ -185,13 +185,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
       </div>
 
       <div>
-        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{TEXTS[lang]['contact.form.message']}</label>
+        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.message']}</label>
         <textarea 
-          rows={5} 
+          rows={4} 
           maxLength={2500}
           value={formState.message}
           onChange={e => setFormState({...formState, message: e.target.value})}
-          className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400"
+          className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-sm focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base"
           placeholder={lang === Language.EN ? "How can we help you?" : "Comment pouvons-nous vous aider ?"}
         ></textarea>
       </div>

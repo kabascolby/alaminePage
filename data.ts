@@ -492,10 +492,10 @@ export const TEAM = {
     },
     {
       id: 'team2',
-      name: 'Sarah Johnson',
+      name: 'Thaquib Raja',
       role: 'Head of IT Services',
-      bio: 'Former Google infrastructure engineer. Led global IT teams across 5 continents. Specializes in cloud migration and enterprise systems.',
-      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300'
+      bio: 'Cybersecurity expert and Infrastructure engineer. Led global IT teams across 5 continents. Specializes in cloud migration and enterprise systems.',
+      image: '/images/raja.jpeg'
     },
     {
       id: 'team3',
@@ -522,10 +522,10 @@ export const TEAM = {
     },
     {
       id: 'team2',
-      name: 'Sarah Johnson',
+      name: 'Thaquib Raja',
       role: 'Responsable des Services IT',
-      bio: 'Ancien ingénieur d\'infrastructure chez Google. A dirigé des équipes informatiques mondiales sur 5 continents. Spécialisée en migration cloud et systèmes d\'entreprise.',
-      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=300'
+      bio: 'Expert en cybersécurité et ingénieur en infrastructure. A dirigé des équipes informatiques mondiales sur 5 continents. Spécialisée en migration cloud et systèmes d\'entreprise.',
+      image: '/images/raja.jpeg'
     },
     {
       id: 'team3',

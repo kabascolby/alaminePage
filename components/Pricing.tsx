@@ -1,39 +1,40 @@
 import React from 'react';
-import { Language } from '../types';
+import { Language, PageRoute } from '../types';
 import { PRICING } from '../data';
 import { Button } from './Button';
 
 interface PricingProps {
   lang: Language;
+  onNavigate?: (page: PageRoute) => void;
 }
 
-export const Pricing: React.FC<PricingProps> = ({ lang }) => {
+export const Pricing: React.FC<PricingProps> = ({ lang, onNavigate }) => {
   const pricing = PRICING[lang];
 
   return (
-    <section className="py-24 bg-alamine-50 dark:bg-slate-900">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-alamine-900 dark:text-white mb-4">
+    <section className="py-14 md:py-24 bg-alamine-50 dark:bg-slate-900">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-alamine-900 dark:text-white mb-3 md:mb-4">
             {lang === Language.EN ? 'Simple, Transparent Pricing' : 'Tarification Simple et Transparente'}
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300">
+          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300">
             {lang === Language.EN ? 'Choose the plan that works for your business' : 'Choisissez le plan qui convient à votre entreprise'}
           </p>
         </div>
 
         {/* Pricing Cards by Service */}
-        <div className="space-y-24">
+        <div className="space-y-16 md:space-y-24">
           {pricing.map((service) => (
             <div key={service.id}>
-              <div className="text-center mb-12">
-                <h3 className="text-3xl font-bold text-alamine-900 dark:text-white mb-2">
+              <div className="text-center mb-8 md:mb-12">
+                <h3 className="text-2xl md:text-3xl font-bold text-alamine-900 dark:text-white mb-2">
                   {service.name}
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400">{service.description}</p>
               </div>
 
-              <div className="grid md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {service.tiers.map((tier, idx) => (
                   <div
                     key={idx}
@@ -50,7 +51,7 @@ export const Pricing: React.FC<PricingProps> = ({ lang }) => {
                       </div>
                     )}
 
-                    <div className="p-8">
+                    <div className="p-6 md:p-8">
                       {/* Tier Name */}
                       <h4 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                         {tier.name}
@@ -82,6 +83,7 @@ export const Pricing: React.FC<PricingProps> = ({ lang }) => {
                       <Button
                         variant={tier.popular ? 'secondary' : 'outline'}
                         className="w-full"
+                        onClick={() => onNavigate?.(PageRoute.CONTACT)}
                       >
                         {lang === Language.EN ? 'Get Started' : 'Commencer'}
                       </Button>

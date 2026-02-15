@@ -248,20 +248,28 @@ export const ALAMINE_LOGO = (props: React.SVGProps<SVGSVGElement>) => (
 export const IMAGES = {
   // Hero: local photo assets for reliability
   hero1: [
-    '/images/hero-1.jpg',
+    '/images/cloud-alamine.jpeg',
+    // '/images/hero-2.jpg',
+    // '/images/hero-3.jpg',
+    // '/images/hero-4.jpg',
+    // '/images/hero-5.jpg',
+    // '/images/hero-6.jpg',
+    // '/images/hero-7.jpg',
+    // '/images/hero-8.jpg',
+    // '/images/hero-9.jpg',
   ],
+  // Solar installation
   hero2: [
     '/images/solar-alamine.png',
     '/images/solar-home.jpg',
     '/images/solar-office.jpg'
-  ],
-  // Solar installation
+  ],// Collaborative workspace
   hero3: [
     '/images/coworking-open.jpg',
     '/images/coworking-meeting.jpg',
     '/images/coworking-focus.jpg',
     '/images/coworking-call.jpg'
-  ], // Collaborative workspace
+  ], 
   
   // Services: local photo assets for reliability
   workplace: '/images/workplace.jpg', // Modern Tech Office
