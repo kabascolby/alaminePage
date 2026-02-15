@@ -81,7 +81,7 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
             ].map((item, i) => (
               <button key={i} className="group bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-energy-500 text-left w-full border-none p-0 hover:-translate-y-1" onClick={() => navigate(PageRoute.WHAT_WE_DO)}>
                 <div className="h-40 sm:h-48 overflow-hidden">
-                  <img src={item.img} alt={TEXTS[lang][item.title]} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
+                  <img src={item.img} alt={TEXTS[lang][item.title]} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4 sm:p-6">
                   <h3 className="text-lg sm:text-xl font-bold text-alamine-900 dark:text-white mb-2">{TEXTS[lang][item.title]}</h3>
@@ -119,7 +119,7 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
 const AboutPage: React.FC<{ lang: Language }> = ({ lang }) => (
   <div className="animate-fadeIn pt-16 md:pt-20">
     <div className="bg-alamine-900 py-16 md:py-24 relative overflow-hidden">
-      <img src={IMAGES.about_us} className="absolute inset-0 w-full h-full object-cover opacity-20" alt="Alamine global team collaborating across California and Guinea" loading="lazy" />
+      <img src={IMAGES.about_us} className="absolute inset-0 w-full h-full object-cover opacity-20" alt="Alamine global team collaborating across California and Guinea" loading="lazy" decoding="async" />
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 md:mb-6 border-l-8 border-energy-500 pl-4 md:pl-6">{TEXTS[lang]['about.title']}</h1>
         <p className="text-lg md:text-xl text-alamine-100 max-w-2xl pl-4 md:pl-6">{TEXTS[lang]['about.subtitle']}</p>
@@ -147,7 +147,7 @@ const AboutPage: React.FC<{ lang: Language }> = ({ lang }) => (
         </div>
         <div className="relative">
            <div className="absolute -top-4 -left-4 w-24 h-24 bg-energy-500 rounded-full opacity-20"></div>
-           <img src="/images/munching-with-friends.png" className="w-full rounded-xl shadow-2xl relative z-10 object-cover aspect-[4/3]" alt="Alamine team collaboration between US and Guinea offices" loading="lazy" />
+           <img src="/images/munching-with-friends.jpg" className="w-full rounded-xl shadow-2xl relative z-10 object-cover aspect-[4/3]" alt="Alamine team collaboration between US and Guinea offices" loading="lazy" decoding="async" />
         </div>
       </div>
     </div>
@@ -248,7 +248,7 @@ const ServicesPage: React.FC<{ lang: Language }> = ({ lang }) => {
                <div key={service.id} className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${idx % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
                   <div className="w-full md:w-1/2">
                     <div className="relative h-56 sm:h-72 md:h-80 rounded-xl overflow-hidden shadow-xl group">
-                       <img src={service.img} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                       <img src={service.img} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
                     </div>
                   </div>

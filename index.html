@@ -11,9 +11,10 @@
     <!-- Canonical URL -->
     <link rel="canonical" href="https://aalamine.com" />
     
-    <!-- Preconnect to external domains for performance -->
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <!-- Preload hero LCP image -->
+    <link rel="preload" as="image" href="/images/cloud-alamine.jpeg" fetchpriority="high" />
+    
+    <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     
     <!-- SEO Meta Tags -->
@@ -154,7 +155,7 @@
       "@type": "LocalBusiness",
       "@id": "https://aalamine.com/#gn-office",
       "name": "Alamine — Guinea Office",
-      "image": "https://aalamine.com/images/solar-alamine.png",
+      "image": "https://aalamine.com/images/solar-alamine.jpg",
       "description": "Solar energy installations, IT services, education and training programs in Conakry, Guinea.",
       "url": "https://aalamine.com",
       "telephone": "+224-622-555-123",

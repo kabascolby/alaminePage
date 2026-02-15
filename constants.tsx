@@ -260,7 +260,7 @@ export const IMAGES = {
   ],
   // Solar installation
   hero2: [
-    '/images/solar-alamine.png',
+    '/images/solar-alamine.jpg',
     '/images/solar-home.jpg',
     '/images/solar-office.jpg'
   ],// Collaborative workspace

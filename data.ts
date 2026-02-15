@@ -502,7 +502,7 @@ export const TEAM = {
       name: 'Diop',
       role: 'Director of Energy Solutions',
       bio: 'Renewable energy expert with 12 years in solar installation and microgrids. Based in Guinea, deep knowledge of emerging market challenges.',
-      image: '/images/diop.png'
+      image: '/images/diop.jpg'
     },
     {
       id: 'team4',
@@ -532,7 +532,7 @@ export const TEAM = {
       name: 'Diop',
       role: 'Directeur des Solutions Énergétiques',
       bio: 'Expert en énergies renouvelables avec 12 ans d\'installation solaire et de microgrids. Basé en Guinée, connaissance approfondie des défis des marchés émergents.',
-      image: '/images/diop.png'
+      image: '/images/diop.jpg'
     },
     {
       id: 'team4',
