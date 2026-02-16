@@ -206,8 +206,8 @@ export const Layout: React.FC<LayoutProps> = ({
                </div>
                <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
                  {lang === Language.EN 
-                   ? 'Technology & energy solutions bridging California and West Africa.'
-                   : 'Solutions technologiques & énergétiques reliant la Californie et l\'Afrique de l\'Ouest.'}
+                   ? 'Technology & energy solutions bridging California and Africa.'
+                   : 'Solutions technologiques & énergétiques reliant la Californie et l\'Afrique.'}
                </p>
                <address className="space-y-3 text-sm not-italic">
                  <p className="flex items-start gap-3">

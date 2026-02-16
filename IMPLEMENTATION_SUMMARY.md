@@ -1,7 +1,7 @@
 # Alamine Website - Implementation Summary
 
 ## Project Overview
-A bilingual (EN/FR) responsive website for Alamine, a technology and energy solutions provider bridging Silicon Valley innovation with West African markets.
+A bilingual (EN/FR) responsive website for Alamine, a technology and energy solutions provider bridging Silicon Valley innovation with African markets.
 
 ## ✅ Implementation Completed
 

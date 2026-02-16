@@ -398,7 +398,7 @@ export const FAQ = {
     {
       id: 'faq1',
       question: 'What makes Alamine different from other service providers?',
-      answer: 'We\'re the only provider bridging Silicon Valley innovation with West African implementation. Our dual-market expertise means we deliver US-standard quality at emerging-market efficiency. We also bundle services—tech + energy + workplace—for integrated solutions competitors can\'t offer.'
+      answer: 'We\'re the only provider bridging Silicon Valley innovation with African implementation. Our dual-market expertise means we deliver US-standard quality at emerging-market efficiency. We also bundle services—tech + energy + workplace—for integrated solutions competitors can\'t offer.'
     },
     {
       id: 'faq2',
@@ -440,7 +440,7 @@ export const FAQ = {
     {
       id: 'faq1',
       question: 'Qu\'est-ce qui distingue Alamine des autres fournisseurs de services?',
-      answer: 'Nous sommes le seul fournisseur bridging l\'innovation de la Silicon Valley avec l\'implémentation ouest-africaine. Notre expertise du double marché signifie que nous offrons la qualité des normes US à l\'efficacité du marché émergent. Nous regroupons également les services—tech + énergie + lieu de travail—pour des solutions intégrées que les concurrents ne peuvent pas offrir.'
+      answer: 'Nous sommes le seul fournisseur bridging l\'innovation de la Silicon Valley avec l\'implémentation africaine. Notre expertise du double marché signifie que nous offrons la qualité des normes US à l\'efficacité du marché émergent. Nous regroupons également les services—tech + énergie + lieu de travail—pour des solutions intégrées que les concurrents ne peuvent pas offrir.'
     },
     {
       id: 'faq2',
@@ -487,7 +487,7 @@ export const TEAM = {
       id: 'team1',
       name: 'Lamine Kaba',
       role: 'Founder & CEO',
-      bio: 'Tech entrepreneur with 15+ years bridging US and West African markets. Berkeley graduate. Passionate about sustainable energy and equitable tech access.',
+      bio: 'Tech entrepreneur with 15+ years bridging US and African markets. Berkeley graduate. Passionate about sustainable energy and equitable tech access.',
       image: '/images/CEO.jpeg'
     },
     {
@@ -517,7 +517,7 @@ export const TEAM = {
       id: 'team1',
       name: 'Lamine Kaba',
       role: 'Fondateur et PDG',
-      bio: 'Entrepreneur technologique avec 15+ ans de bridging entre les marchés américains et ouest-africains. Diplômé de Berkeley. Passionné par l\'énergie durable et l\'accès technologique équitable.',
+      bio: 'Entrepreneur technologique avec 15+ ans de bridging entre les marchés américains et africains. Diplômé de Berkeley. Passionné par l\'énergie durable et l\'accès technologique équitable.',
       image: '/images/CEO.jpeg'
     },
     {

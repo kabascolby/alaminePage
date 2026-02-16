@@ -11,14 +11,14 @@ export const TEXTS: Translations = {
     'common.read_more': 'Explore Solutions',
     
     'hero.slide1.title': 'Innovation Without Borders',
-    'hero.slide1.subtitle': 'Enterprise IT, cloud, and cybersecurity trusted by organizations across California and West Africa — with 99.9% uptime guaranteed.',
+    'hero.slide1.subtitle': 'Enterprise IT, cloud, and cybersecurity trusted by organizations across California and Africa — with 99.9% uptime guaranteed.',
     'hero.slide2.title': 'Solar That Pays Back',
     'hero.slide2.subtitle': 'Cut energy costs up to 40% with turnkey solar and battery storage — from permits to monitoring, we handle everything.',
     'hero.slide3.title': 'Workspaces That Perform',
     'hero.slide3.subtitle': 'Move-in-ready offices and collaboration hubs in Conakry — flexible leases, enterprise-grade connectivity, zero setup hassle.',
 
     'about.title': 'Two Continents. One Mission.',
-    'about.subtitle': 'We started with a bold question: what if Silicon Valley expertise could power West Africa\'s transformation?',
+    'about.subtitle': 'We started with a bold question: what if Silicon Valley expertise could power Africa\'s transformation?',
     'about.desc': 'Founded by engineers who\'ve built infrastructure for Fortune 500 companies, Alamine was born from a simple conviction — Africa\'s businesses deserve world-class technology and reliable energy. Today, we operate from California and Conakry, serving 50+ clients with IT systems that stay up, solar grids that pay for themselves, and training programs that create real careers.',
     'about.mission': 'Our Mission',
     'about.mission.desc': 'To accelerate Africa\'s digital and energy transformation by delivering enterprise-grade solutions that are built locally, backed globally, and designed to pay for themselves.',
@@ -110,14 +110,14 @@ export const TEXTS: Translations = {
     'common.read_more': 'Découvrir nos solutions',
     
     'hero.slide1.title': 'L\'Innovation Sans Frontières',
-    'hero.slide1.subtitle': 'IT, cloud et cybersécurité de niveau entreprise — au service des organisations de Californie et d\'Afrique de l\'Ouest, avec 99,9 % de disponibilité garantie.',
+    'hero.slide1.subtitle': 'IT, cloud et cybersécurité de niveau entreprise — au service des organisations de Californie et d\'Afrique, avec 99,9 % de disponibilité garantie.',
     'hero.slide2.title': 'Le Solaire Qui Rembourse',
     'hero.slide2.subtitle': 'Réduisez vos coûts énergétiques jusqu\'à 40 % grâce au solaire et au stockage clé en main — permis, installation et suivi inclus.',
     'hero.slide3.title': 'Des Bureaux Qui Performent',
     'hero.slide3.subtitle': 'Bureaux prêts à l\'emploi et espaces collaboratifs à Conakry — baux flexibles, connectivité haut débit, zéro tracas.',
 
     'about.title': 'Deux Continents. Une Mission.',
-    'about.subtitle': 'Tout a commencé par une question audacieuse : et si l\'expertise de la Silicon Valley pouvait accélérer la transformation de l\'Afrique de l\'Ouest ?',
+    'about.subtitle': 'Tout a commencé par une question audacieuse : et si l\'expertise de la Silicon Valley pouvait accélérer la transformation de l\'Afrique ?',
     'about.desc': 'Fondée par des ingénieurs ayant bâti des infrastructures pour des entreprises du Fortune 500, Alamine est née d\'une conviction simple — les entreprises africaines méritent une technologie de classe mondiale et une énergie fiable. Aujourd\'hui, nous opérons depuis la Californie et Conakry, servant plus de 50 clients avec des systèmes IT performants, des installations solaires rentables et des programmes de formation qui créent de vraies carrières.',
     'about.mission': 'Notre Mission',
     'about.mission.desc': 'Accélérer la transformation numérique et énergétique de l\'Afrique en fournissant des solutions de niveau entreprise — conçues localement, soutenues mondialement, et pensées pour être rentables.',
