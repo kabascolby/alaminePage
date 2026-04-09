@@ -86,3 +86,17 @@ How both workflows work together:
 - `deploy-worker` job deploys your Cloudflare Worker.
 - `build` job (depends on worker) builds Pages and injects `VITE_CONTACT_API_URL`.
 - `deploy` job publishes to GitHub Pages.
+
+### Verify Live Contact To Notion
+
+After deploy completes:
+
+1. Open the website contact section: `https://aalamine.com/#contact`
+2. Submit a test message.
+3. Confirm a new row/page appears in your configured Notion destination.
+
+If no record appears, check in order:
+
+1. Cloudflare Worker secrets include `NOTION_API_KEY` and either `NOTION_DATABASE_ID` or `NOTION_PAGE_ID`.
+2. Notion destination is shared with the integration tied to `NOTION_API_KEY`.
+3. GitHub secret `VITE_CONTACT_API_URL` points to your deployed Worker URL.
