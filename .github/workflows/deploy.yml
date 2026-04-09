@@ -19,21 +19,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate frontend API URL secret
-        run: |
-          if [ -z "${{ secrets.VITE_CONTACT_API_URL }}" ]; then
-            echo "Missing GitHub secret: VITE_CONTACT_API_URL"
-            exit 1
-          fi
-
       - name: Deploy Cloudflare Worker (optional)
+        id: deploy_worker
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
-        run: npx wrangler@4 deploy --config cloudflare-worker/wrangler.toml
+        run: |
+          set -e
+          DEPLOY_LOG=$(mktemp)
+          npx wrangler@4 deploy --config cloudflare-worker/wrangler.toml 2>&1 | tee "$DEPLOY_LOG"
+          WORKER_URL=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' "$DEPLOY_LOG" | head -n1 || true)
+          if [ -n "$WORKER_URL" ]; then
+            echo "worker_url=$WORKER_URL" >> "$GITHUB_OUTPUT"
+            echo "Detected Worker URL: $WORKER_URL"
+          fi
 
       - name: Skip Worker deployment notice
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' }}
         run: |
           echo "Cloudflare secrets are missing. Skipping Worker deployment and continuing with GitHub Pages deployment."
+
+      - name: Resolve frontend API URL
+        id: resolve_api_url
+        env:
+          API_URL_SECRET: ${{ secrets.VITE_CONTACT_API_URL }}
+          API_URL_VAR: ${{ vars.VITE_CONTACT_API_URL }}
+          API_URL_WORKER: ${{ steps.deploy_worker.outputs.worker_url }}
+        run: |
+          if [ -n "$API_URL_WORKER" ]; then
+            echo "api_url=$API_URL_WORKER" >> "$GITHUB_OUTPUT"
+            echo "Using Worker URL from deployment: $API_URL_WORKER"
+          elif [ -n "$API_URL_SECRET" ]; then
+            echo "api_url=$API_URL_SECRET" >> "$GITHUB_OUTPUT"
+            echo "Using API URL from GitHub secret VITE_CONTACT_API_URL"
+          elif [ -n "$API_URL_VAR" ]; then
+            echo "api_url=$API_URL_VAR" >> "$GITHUB_OUTPUT"
+            echo "Using API URL from GitHub variable VITE_CONTACT_API_URL"
+          else
+            echo "Missing API URL. Provide VITE_CONTACT_API_URL as a secret/variable, or configure Cloudflare secrets so worker deploy can auto-detect it."
+            exit 1
+          fi
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -49,7 +72,7 @@ jobs:
 
       - name: Build
         env:
-          VITE_CONTACT_API_URL: ${{ secrets.VITE_CONTACT_API_URL }}
+          VITE_CONTACT_API_URL: ${{ steps.resolve_api_url.outputs.api_url }}
         run: npm run build
 
       - name: Upload artifact
