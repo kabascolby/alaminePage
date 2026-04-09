@@ -60,6 +60,9 @@ export default {
               Subject: { rich_text: [{ text: { content: String(subject).slice(0, 200) } }] },
               Message: { rich_text: [{ text: { content: String(message).slice(0, 1900) } }] },
               Language: { rich_text: [{ text: { content: String(lang).slice(0, 10) } }] },
+              Status: { select: { name: 'New' } },
+              Source: { rich_text: [{ text: { content: 'Website Form' } }] },
+              'Submitted At': { date: { start: new Date().toISOString() } },
             },
           }
         : {
