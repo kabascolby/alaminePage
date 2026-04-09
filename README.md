@@ -72,9 +72,12 @@ This repository now uses one workflow: [deploy.yml](.github/workflows/deploy.yml
 
 Add these GitHub repository secrets:
 
+- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
+
+Optional GitHub repository secrets (only needed if you want the workflow to deploy the Worker automatically):
+
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
-- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
 
 Set Notion secrets in Cloudflare Worker environment (dashboard) or once via wrangler:
 
@@ -83,8 +86,7 @@ Set Notion secrets in Cloudflare Worker environment (dashboard) or once via wran
 
 How both workflows work together:
 
-- `deploy-worker` job deploys your Cloudflare Worker.
-- `build` job (depends on worker) builds Pages and injects `VITE_CONTACT_API_URL`.
+- `build` job deploys Worker only when Cloudflare secrets are present, then builds Pages and injects `VITE_CONTACT_API_URL`.
 - `deploy` job publishes to GitHub Pages.
 
 ### Verify Live Contact To Notion
