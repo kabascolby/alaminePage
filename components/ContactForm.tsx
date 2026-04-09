@@ -7,6 +7,8 @@ interface ContactFormProps {
   lang: Language;
 }
 
+const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL || '/api/contact';
+
 export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
   const [formState, setFormState] = useState({ 
     name: '', 
@@ -59,7 +61,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/contact@aalamine.com", {
+      const response = await fetch(CONTACT_API_URL, {
         method: "POST",
         headers: { 
             'Content-Type': 'application/json',
@@ -71,9 +73,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             phone: formState.phone || 'Not provided',
             subject: formState.subject,
             message: formState.message,
-            _cc: formState.email,
-            _subject: `Alamine Web Inquiry: ${formState.subject} - ${formState.name}`,
-            _template: "table"
+            lang,
         })
       });
 

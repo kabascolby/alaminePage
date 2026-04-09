@@ -15,6 +15,71 @@ View your app in AI Studio: https://ai.studio/apps/drive/1SWietpKQiNiEyRSiwXiuP8
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Create a `.env.local` file with your Notion credentials:
+
+   ```env
+   NOTION_API_KEY=your_notion_integration_secret
+   # Option A (recommended): save leads in a Notion database
+   NOTION_DATABASE_ID=your_database_id_without_dashes_or_with_dashes
+
+   # Option B: save leads as child pages under a parent page
+   NOTION_PAGE_ID=your_page_id_without_dashes_or_with_dashes
+   ```
+
+3. Share your Notion database with your integration.
+4. If you use `NOTION_DATABASE_ID`, ensure your Notion database has these properties:
+   - `Name` (Title)
+   - `Email` (Email)
+   - `Phone` (Text)
+   - `Subject` (Text)
+   - `Message` (Text)
+   - `Language` (Text)
+5. Run the app:
    `npm run dev`
+
+## Notion As Database
+
+The contact form submits to `VITE_CONTACT_API_URL` when provided, otherwise `/api/contact`.
+
+- The route runs server-side through Vite middleware.
+- Your Notion API key is read from server environment variables, not shipped to the browser.
+- Each successful submission creates a new row in your Notion database.
+
+## GitHub Pages Production Setup
+
+GitHub Pages is static hosting, so it cannot run the `/api/contact` middleware in production.
+
+Use the included Cloudflare Worker as the production API:
+
+1. Deploy worker from `cloudflare-worker/`:
+   - `npm install -g wrangler`
+   - `cd cloudflare-worker`
+   - `wrangler login`
+   - Set worker secrets:
+     - `wrangler secret put NOTION_API_KEY`
+     - `wrangler secret put NOTION_DATABASE_ID` (or `NOTION_PAGE_ID`)
+   - `wrangler deploy`
+2. Copy the worker URL, for example `https://alamine-notion-contact.your-subdomain.workers.dev`.
+3. In GitHub repository settings, add secret:
+   - `VITE_CONTACT_API_URL` = your worker URL
+4. Push to `main` again. The GitHub Actions build injects this value into the frontend.
+
+After deployment, the website form on GitHub Pages will submit directly to your Worker, and the Worker writes to Notion.
+
+### Deploy Worker + Pages With One GitHub Actions Pipeline (Recommended)
+
+This repository now uses one workflow: [deploy.yml](.github/workflows/deploy.yml).
+
+Add these GitHub repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+- `NOTION_API_KEY`
+- `NOTION_DATABASE_ID` (or `NOTION_PAGE_ID`)
+- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
+
+How both workflows work together:
+
+- `deploy-worker` job deploys your Cloudflare Worker.
+- `build` job (depends on worker) builds Pages and injects `VITE_CONTACT_API_URL`.
+- `deploy` job publishes to GitHub Pages.

@@ -77,7 +77,7 @@ describe('ContactForm Component', () => {
     // Verify API Call
     await waitFor(() => {
         expect(mockFetch).toHaveBeenCalledWith(
-            "https://formsubmit.co/ajax/contact@aalamine.com",
+        "/api/contact",
             expect.objectContaining({
                 method: "POST",
                 body: expect.stringContaining("Alice User")
