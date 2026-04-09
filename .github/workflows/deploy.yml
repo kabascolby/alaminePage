@@ -54,8 +54,9 @@ jobs:
             echo "api_url=$API_URL_VAR" >> "$GITHUB_OUTPUT"
             echo "Using API URL from GitHub variable VITE_CONTACT_API_URL"
           else
-            echo "Missing API URL. Provide VITE_CONTACT_API_URL as a secret/variable, or configure Cloudflare secrets so worker deploy can auto-detect it."
-            exit 1
+            FALLBACK_URL="https://formsubmit.co/ajax/contact@aalamine.com"
+            echo "api_url=$FALLBACK_URL" >> "$GITHUB_OUTPUT"
+            echo "No worker/API URL configured. Falling back to FormSubmit endpoint: $FALLBACK_URL"
           fi
 
       - name: Setup Node
