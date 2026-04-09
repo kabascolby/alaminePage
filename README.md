@@ -66,6 +66,8 @@ Use the included Cloudflare Worker as the production API:
 
 After deployment, the website form on GitHub Pages will submit directly to your Worker, and the Worker writes to Notion.
 
+Production is configured for Notion-only mode (no FormSubmit fallback). If `VITE_CONTACT_API_URL` cannot be resolved in CI, the build will fail by design.
+
 ### Deploy Worker + Pages With One GitHub Actions Pipeline (Recommended)
 
 This repository now uses one workflow: [deploy.yml](.github/workflows/deploy.yml).
