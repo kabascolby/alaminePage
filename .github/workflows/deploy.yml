@@ -22,14 +22,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config cloudflare-worker/wrangler.toml
-          secrets: |
-            NOTION_API_KEY
-            NOTION_DATABASE_ID
-            NOTION_PAGE_ID
-        env:
-          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
-          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
-          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
 
   build:
     needs: deploy-worker

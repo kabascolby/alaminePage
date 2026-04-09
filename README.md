@@ -74,9 +74,12 @@ Add these GitHub repository secrets:
 
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
+- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
+
+Set Notion secrets in Cloudflare Worker environment (dashboard) or once via wrangler:
+
 - `NOTION_API_KEY`
 - `NOTION_DATABASE_ID` (or `NOTION_PAGE_ID`)
-- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
 
 How both workflows work together:
 
