@@ -1,0 +1,12 @@
+# Root-level Wrangler config for Cloudflare Pages deployment.
+# This tells Wrangler to deploy the pre-built `dist/` directory as a
+# Cloudflare Pages project, bypassing Vite auto-detection (which requires
+# Vite >=6.0.0 in Wrangler 4.x).
+#
+# The Cloudflare Worker (Notion API proxy) lives in cloudflare-worker/ and
+# is deployed separately via GitHub Actions using
+# `wrangler deploy --config cloudflare-worker/wrangler.toml`.
+
+name = "alamine-web"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-04-08"
