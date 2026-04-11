@@ -3,7 +3,7 @@
 # either a Worker entrypoint (`main`) or an assets directory.
 # This project ships the built site from `dist/` as static assets.
 
-name = "alamine-web"
+name = "alaminepageworker"
 compatibility_date = "2026-04-08"
 
 [assets]
