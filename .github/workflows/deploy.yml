@@ -32,7 +32,7 @@ jobs:
           set -e
           cd cloudflare-worker
           DEPLOY_LOG=$(mktemp)
-          npx wrangler@4 deploy --config wrangler.toml 2>&1 | tee "$DEPLOY_LOG"
+          npx wrangler@4 deploy --config wrangler.toml --experimental-autoconfig=false 2>&1 | tee "$DEPLOY_LOG"
           WORKER_URL=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' "$DEPLOY_LOG" | head -n1 || true)
           if [ -n "$WORKER_URL" ]; then
             echo "deployment-url=$WORKER_URL" >> "$GITHUB_OUTPUT"
