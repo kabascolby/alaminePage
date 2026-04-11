@@ -48,6 +48,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Deploy Cloudflare Worker (optional)
+        id: deploy_worker
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          set -e
+          DEPLOY_LOG=$(mktemp)
+          npx wrangler@4 deploy --config cloudflare-worker/wrangler.toml 2>&1 | tee "$DEPLOY_LOG"
+          WORKER_URL=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' "$DEPLOY_LOG" | head -n1 || true)
+          if [ -n "$WORKER_URL" ]; then
+            echo "worker_url=$WORKER_URL" >> "$GITHUB_OUTPUT"
+            echo "Detected Worker URL: $WORKER_URL"
+          fi
+
+      - name: Skip Worker deployment notice
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' }}
+        run: |
+          echo "Cloudflare secrets are missing. Skipping Worker deployment and continuing with GitHub Pages deployment."
+
+      - name: Resolve frontend API URL
+        id: resolve_api_url
+        env:
+          API_URL_SECRET: ${{ secrets.VITE_CONTACT_API_URL }}
+          API_URL_VAR: ${{ vars.VITE_CONTACT_API_URL }}
+          API_URL_WORKER: ${{ steps.deploy_worker.outputs.worker_url }}
+        run: |
+          if [ -n "$API_URL_WORKER" ]; then
+            echo "api_url=$API_URL_WORKER" >> "$GITHUB_OUTPUT"
+            echo "Using Worker URL from deployment: $API_URL_WORKER"
+          elif [ -n "$API_URL_SECRET" ]; then
+            echo "api_url=$API_URL_SECRET" >> "$GITHUB_OUTPUT"
+            echo "Using API URL from GitHub secret VITE_CONTACT_API_URL"
+          elif [ -n "$API_URL_VAR" ]; then
+            echo "api_url=$API_URL_VAR" >> "$GITHUB_OUTPUT"
+            echo "Using API URL from GitHub variable VITE_CONTACT_API_URL"
+          else
+            FALLBACK_URL="https://formsubmit.co/ajax/contact@aalamine.com"
+            echo "api_url=$FALLBACK_URL" >> "$GITHUB_OUTPUT"
+            echo "No Worker/API URL configured. Temporary fallback to FormSubmit: $FALLBACK_URL"
+          fi
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

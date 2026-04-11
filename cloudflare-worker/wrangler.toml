@@ -4,3 +4,10 @@ compatibility_date = "2026-04-08"
 
 [observability]
 enabled = true
+
+[env.development]
+vars = { 
+  NOTION_API_KEY = "<notion_api_key>",
+  NOTION_DATABASE_ID = "33d93ae44ef6813a9219d6f11604cfcf",
+  NOTION_PAGE_ID = "<notion_page_id>"
+}

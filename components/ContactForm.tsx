@@ -19,6 +19,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
     captcha: false, 
     honeypot: '' 
   });
+  const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +32,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAttemptedSubmit(true);
     setError(null);
 
     // Security: Honeypot check
@@ -46,7 +48,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
         return;
     }
     if (!formState.subject) {
-        setError(lang === Language.EN ? "Please select a service interest." : "Veuillez sélectionner un service d'intérêt.");
+      setError(lang === Language.EN ? "Please select a service interest from the dropdown." : "Veuillez sélectionner un service d'intérêt dans la liste déroulante.");
         return;
     }
     if (formState.message.trim().length < 10) {
@@ -171,16 +173,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
         <div>
           <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.subject']}</label>
           <select 
-             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all text-base"
+             className={`w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all text-base ${attemptedSubmit && !formState.subject ? 'border-red-400 dark:border-red-500' : 'border-slate-200 dark:border-slate-700'}`}
              value={formState.subject}
              onChange={e => setFormState({...formState, subject: e.target.value})}
+             aria-invalid={attemptedSubmit && !formState.subject}
           >
-              <option value="">{TEXTS[lang]['contact.form.select']}</option>
+              <option value="" disabled>{TEXTS[lang]['contact.form.select']}</option>
               <option value="Workplace">{TEXTS[lang]['contact.form.opt.workplace']}</option>
               <option value="IT">{TEXTS[lang]['contact.form.opt.it']}</option>
               <option value="Energy">{TEXTS[lang]['contact.form.opt.energy']}</option>
               <option value="Other">{TEXTS[lang]['contact.form.opt.other']}</option>
           </select>
+          {attemptedSubmit && !formState.subject && (
+            <p className="mt-2 text-xs font-semibold text-red-600 dark:text-red-400">
+              {lang === Language.EN ? 'Please choose a service before submitting.' : 'Veuillez choisir un service avant de soumettre.'}
+            </p>
+          )}
         </div>
       </div>
 

@@ -53,6 +53,7 @@ const notionLeadApiPlugin = (env: NotionEnv) => ({
 
         const payload = await readJsonBody<ContactPayload>(req);
         const { name = '', email = '', phone = '', subject = '', message = '', lang = 'en' } = payload;
+        const submittedAtIso = new Date().toISOString();
 
         if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
           res.statusCode = 400;
@@ -84,6 +85,15 @@ const notionLeadApiPlugin = (env: NotionEnv) => ({
               },
               Language: {
                 rich_text: [{ text: { content: lang.slice(0, 10) } }],
+              },
+              Status: {
+                select: { name: 'New' },
+              },
+              Source: {
+                rich_text: [{ text: { content: 'Website Form' } }],
+              },
+              'Submitted At': {
+                date: { start: submittedAtIso },
               },
             } as any,
           });
@@ -138,6 +148,7 @@ const notionLeadApiPlugin = (env: NotionEnv) => ({
 
         const payload = await readJsonBody<ContactPayload>(req);
         const { name = '', email = '', phone = '', subject = '', message = '', lang = 'en' } = payload;
+        const submittedAtIso = new Date().toISOString();
 
         if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
           res.statusCode = 400;
@@ -169,6 +180,15 @@ const notionLeadApiPlugin = (env: NotionEnv) => ({
               },
               Language: {
                 rich_text: [{ text: { content: lang.slice(0, 10) } }],
+              },
+              Status: {
+                select: { name: 'New' },
+              },
+              Source: {
+                rich_text: [{ text: { content: 'Website Form' } }],
+              },
+              'Submitted At': {
+                date: { start: submittedAtIso },
               },
             } as any,
           });

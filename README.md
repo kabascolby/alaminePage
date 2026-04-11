@@ -66,20 +66,41 @@ Use the included Cloudflare Worker as the production API:
 
 After deployment, the website form on GitHub Pages will submit directly to your Worker, and the Worker writes to Notion.
 
+Production is configured for Notion-only mode (no FormSubmit fallback). If `VITE_CONTACT_API_URL` cannot be resolved in CI, the build will fail by design.
+
 ### Deploy Worker + Pages With One GitHub Actions Pipeline (Recommended)
 
 This repository now uses one workflow: [deploy.yml](.github/workflows/deploy.yml).
 
 Add these GitHub repository secrets:
 
+- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
+
+Optional GitHub repository secrets (only needed if you want the workflow to deploy the Worker automatically):
+
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
+
+Set Notion secrets in Cloudflare Worker environment (dashboard) or once via wrangler:
+
 - `NOTION_API_KEY`
 - `NOTION_DATABASE_ID` (or `NOTION_PAGE_ID`)
-- `VITE_CONTACT_API_URL` (your worker URL, used by the Pages build workflow)
 
 How both workflows work together:
 
-- `deploy-worker` job deploys your Cloudflare Worker.
-- `build` job (depends on worker) builds Pages and injects `VITE_CONTACT_API_URL`.
+- `build` job deploys Worker only when Cloudflare secrets are present, then builds Pages and injects `VITE_CONTACT_API_URL`.
 - `deploy` job publishes to GitHub Pages.
+
+### Verify Live Contact To Notion
+
+After deploy completes:
+
+1. Open the website contact section: `https://aalamine.com/#contact`
+2. Submit a test message.
+3. Confirm a new row/page appears in your configured Notion destination.
+
+If no record appears, check in order:
+
+1. Cloudflare Worker secrets include `NOTION_API_KEY` and either `NOTION_DATABASE_ID` or `NOTION_PAGE_ID`.
+2. Notion destination is shared with the integration tied to `NOTION_API_KEY`.
+3. GitHub secret `VITE_CONTACT_API_URL` points to your deployed Worker URL.
