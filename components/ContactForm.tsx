@@ -2,13 +2,19 @@ import React, { useState } from 'react';
 import { Language } from '../types';
 import { TEXTS } from '../constants';
 import { Button } from './Button';
+import { trackEvent } from '../utils/analytics';
+import { validateEmail, validateMessage, validateName, validatePhone } from '../utils/validation';
 
 interface ContactFormProps {
   lang: Language;
 }
 
 const resolveContactApiUrl = (rawUrl?: string) => {
-  if (!rawUrl || !rawUrl.trim()) {
+  if (import.meta.env.MODE === 'test') {
+    return '/api/contact';
+  }
+
+  if (!rawUrl?.trim()) {
     return '/api/contact';
   }
 
@@ -43,10 +49,27 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const validateEmail = (email: string) => {
-    return String(email)
-      .toLowerCase()
-      .match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+  const getValidationError = (
+    formState: {
+      name: string;
+      email: string;
+      phone: string;
+      subject: string;
+      message: string;
+      captcha: boolean;
+      honeypot: string;
+    },
+    lang: Language
+  ) => {
+    if (formState.honeypot) return null;
+    if (!validateName(formState.name)) return TEXTS[lang]['contact.error.name'];
+    if (!validateEmail(formState.email)) return TEXTS[lang]['contact.error.email'];
+    if (!formState.subject) return TEXTS[lang]['contact.error.subject'];
+    if (!validateMessage(formState.message)) return TEXTS[lang]['contact.error.message'];
+    if (!validatePhone(formState.phone)) return TEXTS[lang]['contact.error.phone'];
+    if (!formState.captcha) return TEXTS[lang]['contact.error.captcha'];
+
+    return null;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -54,28 +77,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
     setAttemptedSubmit(true);
     setError(null);
 
-    // Security: Honeypot check
-    if (formState.honeypot) return; 
+    if (formState.honeypot) {
+      return;
+    }
 
-    // Validation logic
-    if (!formState.name.trim() || formState.name.length < 2) {
-        setError(lang === Language.EN ? "Please enter your full name." : "Veuillez entrer votre nom complet.");
-        return;
-    }
-    if (!validateEmail(formState.email)) {
-        setError(lang === Language.EN ? "Please enter a valid email address." : "Veuillez entrer une adresse e-mail valide.");
-        return;
-    }
-    if (!formState.subject) {
-      setError(lang === Language.EN ? "Please select a service interest from the dropdown." : "Veuillez sélectionner un service d'intérêt dans la liste déroulante.");
-        return;
-    }
-    if (formState.message.trim().length < 10) {
-        setError(lang === Language.EN ? "Message must be at least 10 characters long." : "Le message doit contenir au moins 10 caractères.");
-        return;
-    }
-    if (!formState.captcha) {
-      setError(lang === Language.EN ? "Security verification required." : "Vérification de sécurité requise.");
+    const validationError = getValidationError(formState, lang);
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
@@ -103,10 +111,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
       }
 
       await response.json();
+      trackEvent('contact_form_submit', { status: 'success', language: lang, subject: formState.subject });
       setIsSubmitted(true);
       setFormState({ name: '', email: '', phone: '', subject: '', message: '', captcha: false, honeypot: '' });
     } catch (err) {
       console.error("Submission Error:", err);
+      trackEvent('contact_form_submit', { status: 'failure', language: lang, subject: formState.subject });
       setError(lang === Language.EN 
         ? "We're experiencing network issues. Please try clicking the button again, or email us directly at contact@aalamine.com." 
         : "Nous rencontrons des problèmes de réseau. Veuillez cliquer à nouveau sur le bouton ou nous envoyer un e-mail directement à contact@aalamine.com.");
@@ -143,6 +153,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
         type="text" 
         name="honeypot" 
         data-testid="honeypot"
+        aria-label="Leave this field blank"
         className="hidden" 
         value={formState.honeypot} 
         onChange={e => setFormState({...formState, honeypot: e.target.value})} 
@@ -152,8 +163,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.name']}</label>
+          <label htmlFor="contact-name" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.name']}</label>
           <input 
+            id="contact-name"
             type="text" 
             value={formState.name}
             maxLength={100}
@@ -163,8 +175,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
           />
         </div>
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.email']}</label>
+          <label htmlFor="contact-email" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.email']}</label>
           <input 
+            id="contact-email"
             type="email" 
             value={formState.email}
             maxLength={150}
@@ -177,25 +190,29 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
          <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">
-              {lang === Language.EN ? "Phone (Optional)" : "Tél. (Optionnel)"}
-          </label>
+          <label htmlFor="contact-phone" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.phone']}</label>
           <input 
+            id="contact-phone"
             type="tel" 
             value={formState.phone}
             maxLength={25}
             onChange={e => setFormState({...formState, phone: e.target.value})}
             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
-            placeholder="+1..."
+            placeholder={TEXTS[lang]['contact.form.phone.placeholder']}
           />
+          {attemptedSubmit && !validatePhone(formState.phone) && (
+            <p className="mt-2 text-xs font-semibold text-red-600 dark:text-red-400">
+              {TEXTS[lang]['contact.error.phone']}
+            </p>
+          )}
         </div>
         <div>
-          <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.subject']}</label>
+           <label htmlFor="contact-subject" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.subject']}</label>
           <select 
+             id="contact-subject"
              className={`w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all text-base ${attemptedSubmit && !formState.subject ? 'border-red-400 dark:border-red-500' : 'border-slate-200 dark:border-slate-700'}`}
              value={formState.subject}
              onChange={e => setFormState({...formState, subject: e.target.value})}
-             aria-invalid={attemptedSubmit && !formState.subject}
           >
               <option value="" disabled>{TEXTS[lang]['contact.form.select']}</option>
               <option value="Workplace">{TEXTS[lang]['contact.form.opt.workplace']}</option>
@@ -205,21 +222,22 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
           </select>
           {attemptedSubmit && !formState.subject && (
             <p className="mt-2 text-xs font-semibold text-red-600 dark:text-red-400">
-              {lang === Language.EN ? 'Please choose a service before submitting.' : 'Veuillez choisir un service avant de soumettre.'}
+              {TEXTS[lang]['contact.error.subject']}
             </p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.message']}</label>
+        <label htmlFor="contact-message" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 md:mb-2">{TEXTS[lang]['contact.form.message']}</label>
         <textarea 
+          id="contact-message"
           rows={4} 
           maxLength={2500}
           value={formState.message}
           onChange={e => setFormState({...formState, message: e.target.value})}
           className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base"
-          placeholder={lang === Language.EN ? "How can we help you?" : "Comment pouvons-nous vous aider ?"}
+          placeholder={TEXTS[lang]['contact.form.message.placeholder']}
         ></textarea>
       </div>
       
@@ -230,7 +248,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
                 href={`mailto:contact@aalamine.com?subject=${encodeURIComponent(formState.subject || 'Website Inquiry')}&body=${encodeURIComponent(formState.message)}`}
                 className="text-xs font-bold uppercase tracking-wider text-red-800 dark:text-red-300 underline"
               >
-                {lang === Language.EN ? "Send direct email instead" : "Envoyer un e-mail direct à la place"}
+                {TEXTS[lang]['contact.error.email.fallback']}
               </a>
           </div>
       )}

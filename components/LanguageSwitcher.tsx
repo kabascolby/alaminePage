@@ -24,7 +24,9 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ currentLang,
   return (
     <div className={`flex items-center space-x-1 rounded-full p-1 transition-colors duration-300 ${containerClass}`}>
       <button
+        type="button"
         onClick={() => onToggle(Language.EN)}
+        aria-pressed={currentLang === Language.EN}
         className={`px-3 py-2 min-h-[36px] min-w-[36px] rounded-full text-xs font-bold transition-all ${
           currentLang === Language.EN ? activeClass : inactiveClass
         }`}
@@ -32,7 +34,8 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ currentLang,
         EN
       </button>
       <button
-        onClick={() => onToggle(Language.FR)}
+        type="button"
+        aria-pressed={currentLang === Language.EN ? 'true' : 'false'}
         className={`px-3 py-2 min-h-[36px] min-w-[36px] rounded-full text-xs font-bold transition-all ${
           currentLang === Language.FR ? activeClass : inactiveClass
         }`}
@@ -41,4 +44,4 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ currentLang,
       </button>
     </div>
   );
-};
+}

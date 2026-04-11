@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Language } from '../types';
 import { Button } from './Button';
+import { TEXTS } from '../constants';
+import { trackEvent } from '../utils/analytics';
+import { validateEmail } from '../utils/validation';
 
 interface DownloadResourceProps {
   lang: Language;
@@ -14,20 +17,20 @@ export const DownloadResource: React.FC<DownloadResourceProps> = ({ lang }) => {
   const resources = [
     {
       id: 'itcost',
-      title: lang === Language.EN ? 'IT Cost Reduction Checklist' : 'Liste de Contrôle de Réduction des Coûts IT',
-      description: lang === Language.EN ? 'Discover 12 proven ways to cut IT infrastructure costs by 30-40%' : 'Découvrez 12 façons éprouvées de réduire les coûts d\'infrastructure informatique de 30 à 40%',
+      title: TEXTS[lang]['download.resource.it.title'],
+      description: TEXTS[lang]['download.resource.it.desc'],
       icon: '📋'
     },
     {
       id: 'solarroi',
-      title: lang === Language.EN ? 'Solar ROI Calculator' : 'Calculatrice Solar ROI',
-      description: lang === Language.EN ? 'Calculate your exact solar payback period and annual savings' : 'Calculez votre période de remboursement solaire exacte et vos économies annuelles',
+      title: TEXTS[lang]['download.resource.solar.title'],
+      description: TEXTS[lang]['download.resource.solar.desc'],
       icon: '☀️'
     },
     {
       id: 'securityguide',
-      title: lang === Language.EN ? 'Cybersecurity Risk Assessment' : 'Évaluation des Risques de Cybersécurité',
-      description: lang === Language.EN ? 'Identify vulnerabilities in your current security posture' : 'Identifiez les vulnérabilités dans votre posture de sécurité actuelle',
+      title: TEXTS[lang]['download.resource.security.title'],
+      description: TEXTS[lang]['download.resource.security.desc'],
       icon: '🔒'
     }
   ];
@@ -36,35 +39,30 @@ export const DownloadResource: React.FC<DownloadResourceProps> = ({ lang }) => {
     e.preventDefault();
     setError('');
 
-    if (!email || !email.includes('@')) {
-      setError(lang === Language.EN ? 'Please enter a valid email' : 'Veuillez entrer un email valide');
+    if (!validateEmail(email)) {
+      setError(TEXTS[lang]['download.form.email.invalid']);
       return;
     }
 
-    try {
-      // Simulate email capture (in production, send to email service)
-      console.log(`Downloading ${resourceId} to ${email}`);
-      setSubmitted(true);
-      setEmail('');
-      
-      // Reset after 3 seconds
-      setTimeout(() => setSubmitted(false), 3000);
-    } catch (err) {
-      setError(lang === Language.EN ? 'Download failed. Please try again.' : 'Le téléchargement a échoué. Veuillez réessayer.');
-    }
+    // Simulate email capture (in production, send to email service)
+    console.log(`Downloading ${resourceId} to ${email}`);
+    trackEvent('resource_download', { resource_id: resourceId, language: lang });
+    setSubmitted(true);
+    setEmail('');
+
+    // Reset after 3 seconds
+    setTimeout(() => setSubmitted(false), 3000);
   };
 
   return (
     <section className="py-14 md:py-24 bg-gradient-to-r from-alamine-900 to-alamine-800 text-white">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-10 md:mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4">
-            {lang === Language.EN ? 'Free Resources to Maximize ROI' : 'Ressources Gratuites pour Maximiser le ROI'}
+            <h2 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4">
+            {TEXTS[lang]['download.title']}
           </h2>
           <p className="text-lg md:text-xl text-alamine-100 max-w-2xl mx-auto">
-            {lang === Language.EN 
-              ? 'Get instant access to our expert guides and calculators'
-              : 'Obtenez un accès instantané à nos guides et calculatrices d\'experts'}
+            {TEXTS[lang]['download.subtitle']}
           </p>
         </div>
 
@@ -85,11 +83,11 @@ export const DownloadResource: React.FC<DownloadResourceProps> = ({ lang }) => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder={lang === Language.EN ? 'your@email.com' : 'votre@email.com'}
+                    placeholder={TEXTS[lang]['download.form.placeholder']}
                     className="w-full px-3 py-2 rounded bg-white/20 border border-white/30 text-white placeholder:text-white/60 focus:border-energy-400 outline-none transition-colors"
                   />
                   <Button type="submit" variant="secondary" className="w-full">
-                    {lang === Language.EN ? 'Download Free' : 'Télécharger Gratuitement'}
+                    {TEXTS[lang]['download.form.submit']}
                   </Button>
                 </form>
               )}

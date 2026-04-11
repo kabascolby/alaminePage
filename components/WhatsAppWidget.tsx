@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Language, PageRoute } from '../types';
 import { CONTACT_INFO } from '../data';
+import { trackEvent } from '../utils/analytics';
 
 interface WhatsAppWidgetProps {
   lang: Language;
@@ -66,7 +67,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
 
   const addMessage = (text: string, sender: MessageSender) => {
     setMessages(prev => [...prev, {
-      id: Math.random().toString(36).substr(2, 9),
+      id: Math.random().toString(36).slice(2, 11),
       text,
       sender,
       timestamp: new Date()
@@ -146,7 +147,7 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
     localStorage.setItem('wa_name', name);
     localStorage.setItem('wa_email', email);
     
-    const displayText = `${name}${email ? ` (${email})` : ''}`;
+    const displayText = [name, email ? `(${email})` : ''].filter(Boolean).join(' ');
     addMessage(displayText, 'user');
     
     setStep('ready');
@@ -169,12 +170,19 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
     const contextLine = `Context: ${currentPage}`; // Internal context
     const topicLine = topic ? `Topic: ${topic}` : '';
     const detailsLine = details ? `Details: ${details}` : '';
-    const userLine = userInfo.name ? `From: ${userInfo.name} ${userInfo.email ? `<${userInfo.email}>` : ''}` : '';
+    const userLine = userInfo.name
+      ? [
+          `From: ${userInfo.name}`,
+          userInfo.email ? `<${userInfo.email}>` : '',
+        ].filter(Boolean).join(' ')
+      : '';
     
     const finalMessage = [intro, topicLine, detailsLine, userLine, `(${contextLine})`].filter(Boolean).join('\n\n');
     
     const encodedMessage = encodeURIComponent(finalMessage);
     const url = `https://wa.me/${phone}?text=${encodedMessage}`;
+
+    trackEvent('whatsapp_open', { language: lang, page: currentPage, topic: topic || 'none' });
     
     window.open(url, '_blank', 'noopener,noreferrer');
     
@@ -277,9 +285,9 @@ export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({ lang, currentPag
                {isTyping && (
                  <div className="flex justify-start">
                    <div className="bg-white dark:bg-slate-800 rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-slate-100 dark:border-slate-700 flex items-center gap-1">
-                      <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                      <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                      <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                      <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:0ms]"></span>
+                      <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:150ms]"></span>
+                      <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:300ms]"></span>
                    </div>
                  </div>
                )}

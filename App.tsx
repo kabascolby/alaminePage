@@ -10,6 +10,10 @@ import { DownloadResource } from './components/DownloadResource';
 import { ContactForm } from './components/ContactForm';
 import { Language, PageRoute, Theme } from './types';
 import { TEXTS, IMAGES } from './constants';
+import { initAnalytics, trackEvent, trackPageView } from './utils/analytics';
+
+const LANGUAGE_STORAGE_KEY = 'lang';
+const THEME_STORAGE_KEY = 'theme';
 
 // --- SEO: Page title map for dynamic document.title ---
 const PAGE_TITLES: Record<PageRoute, Record<Language, string>> = {
@@ -78,8 +82,8 @@ const HomePage: React.FC<{ lang: Language; navigate: (page: PageRoute) => void }
               { title: 'serv.cyber.title', desc: 'serv.cyber.desc', img: IMAGES.cyber },
               { title: 'serv.edu.title', desc: 'serv.edu.desc', img: IMAGES.education },
               { title: 'serv.energy.title', desc: 'serv.energy.desc', img: IMAGES.energy },
-            ].map((item, i) => (
-              <button key={i} className="group bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-energy-500 text-left w-full border-none p-0 hover:-translate-y-1" onClick={() => navigate(PageRoute.WHAT_WE_DO)}>
+            ].map((item) => (
+              <button key={item.title} className="group bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-energy-500 text-left w-full border-none p-0 hover:-translate-y-1" onClick={() => navigate(PageRoute.WHAT_WE_DO)}>
                 <div className="h-40 sm:h-48 overflow-hidden">
                   <img src={item.img} alt={TEXTS[lang][item.title]} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" decoding="async" />
                 </div>
@@ -258,8 +262,8 @@ const ServicesPage: React.FC<{ lang: Language }> = ({ lang }) => {
                      <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">{service.desc}</p>
                      
                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4">
-                        {service.details.map((detail, dIdx) => (
-                          <div key={dIdx} className="flex items-center gap-2">
+                        {service.details.map((detail) => (
+                          <div key={detail} className="flex items-center gap-2">
                              <span className="w-2 h-2 rounded-full bg-energy-500"></span>
                              <span className="text-slate-700 dark:text-slate-200 font-medium text-sm">{detail}</span>
                           </div>
@@ -341,7 +345,14 @@ const ContactPage: React.FC<{ lang: Language }> = ({ lang }) => {
 
 function App() {
   const [lang, setLang] = useState<Language>(() => {
-    if (typeof window !== 'undefined' && navigator.language) {
+    if (globalThis.window !== undefined) {
+      const storedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY) as Language | null;
+      if (storedLang === Language.EN || storedLang === Language.FR) {
+        return storedLang;
+      }
+    }
+
+    if (globalThis.window !== undefined && navigator.language) {
       const browserLang = navigator.language.split('-')[0];
       return browserLang === 'fr' ? Language.FR : Language.EN;
     }
@@ -352,46 +363,58 @@ function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(PageRoute.HOME);
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem('theme') as Theme;
+    initAnalytics();
+
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme;
     if (storedTheme) {
       setTheme(storedTheme);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    } else if (globalThis.window.matchMedia('(prefers-color-scheme: dark)').matches) {
       setTheme(Theme.DARK);
     }
 
-    const hash = window.location.hash.replace('#', '') as PageRoute;
+    const hash = globalThis.window.location.hash.replace('#', '') as PageRoute;
     if (Object.values(PageRoute).includes(hash)) {
       setCurrentPage(hash);
     }
   }, []);
 
   useEffect(() => {
-    const root = window.document.documentElement;
+    const root = globalThis.window.document.documentElement;
     if (theme === Theme.DARK) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('theme', theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  }, [lang]);
 
   const handleNavigate = (page: PageRoute) => {
     setCurrentPage(page);
-    window.location.hash = page;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    trackEvent('navigation_click', { destination: page, language: lang });
+    globalThis.window.location.hash = page;
+    globalThis.window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLanguageChange = (nextLang: Language) => {
+    setLang(nextLang);
+    trackEvent('language_switch', { language: nextLang });
   };
 
   useEffect(() => {
     const onHashChange = () => {
-      const hash = window.location.hash.replace('#', '') as PageRoute;
+      const hash = globalThis.window.location.hash.replace('#', '') as PageRoute;
       if (Object.values(PageRoute).includes(hash)) {
         setCurrentPage(hash);
       } else {
         setCurrentPage(PageRoute.HOME);
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    globalThis.window.addEventListener('hashchange', onHashChange);
+    return () => globalThis.window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   // SEO: Dynamic document title and meta description per page
@@ -407,6 +430,9 @@ function App() {
 
     // Update html lang attribute
     document.documentElement.lang = lang;
+
+    const pagePath = currentPage === PageRoute.HOME ? '/' : `/#${currentPage}`;
+    trackPageView(pagePath, titleMap[lang], lang);
   }, [currentPage, lang]);
 
   const toggleTheme = () => {
@@ -428,7 +454,7 @@ function App() {
       currentPage={currentPage} 
       onNavigate={handleNavigate} 
       lang={lang} 
-      setLang={setLang}
+      setLang={handleLanguageChange}
       theme={theme}
       toggleTheme={toggleTheme}
     >
