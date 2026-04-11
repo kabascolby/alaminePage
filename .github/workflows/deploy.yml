@@ -13,6 +13,9 @@ jobs:
   deploy-worker:
     runs-on: ubuntu-latest
     continue-on-error: true
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
     outputs:
       worker_url: ${{ steps.deploy-cf-worker.outputs.deployment-url }}
     steps:
@@ -21,7 +24,7 @@ jobs:
 
       - name: Deploy Cloudflare Worker
         id: deploy-cf-worker
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -29,7 +32,7 @@ jobs:
           command: deploy --config cloudflare-worker/wrangler.toml
 
       - name: Upload Notion secrets to Cloudflare Worker
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.NOTION_API_KEY != '' }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.NOTION_API_KEY != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
