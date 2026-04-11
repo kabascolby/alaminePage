@@ -29,7 +29,8 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config cloudflare-worker/wrangler.toml
+          workingDirectory: cloudflare-worker
+          command: deploy --config wrangler.toml
 
       - name: Upload Notion secrets to Cloudflare Worker
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.NOTION_API_KEY != '' }}
@@ -39,9 +40,10 @@ jobs:
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
           NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
         run: |
-          printf '%s' "$NOTION_API_KEY" | npx wrangler secret put NOTION_API_KEY --config cloudflare-worker/wrangler.toml
-          if [ -n "$NOTION_DATABASE_ID" ]; then printf '%s' "$NOTION_DATABASE_ID" | npx wrangler secret put NOTION_DATABASE_ID --config cloudflare-worker/wrangler.toml; fi
-          if [ -n "$NOTION_PAGE_ID" ]; then printf '%s' "$NOTION_PAGE_ID" | npx wrangler secret put NOTION_PAGE_ID --config cloudflare-worker/wrangler.toml; fi
+          cd cloudflare-worker
+          printf '%s' "$NOTION_API_KEY" | npx wrangler secret put NOTION_API_KEY --config wrangler.toml
+          if [ -n "$NOTION_DATABASE_ID" ]; then printf '%s' "$NOTION_DATABASE_ID" | npx wrangler secret put NOTION_DATABASE_ID --config wrangler.toml; fi
+          if [ -n "$NOTION_PAGE_ID" ]; then printf '%s' "$NOTION_PAGE_ID" | npx wrangler secret put NOTION_PAGE_ID --config wrangler.toml; fi
 
   build:
     needs: deploy-worker
