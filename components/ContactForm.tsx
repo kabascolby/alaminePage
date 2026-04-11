@@ -7,7 +7,26 @@ interface ContactFormProps {
   lang: Language;
 }
 
-const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL || '/api/contact';
+const resolveContactApiUrl = (rawUrl?: string) => {
+  if (!rawUrl || !rawUrl.trim()) {
+    return '/api/contact';
+  }
+
+  const trimmed = rawUrl.trim();
+
+  if (!/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+
+  const normalized = trimmed.replace(/\/+$/, '');
+  if (normalized.endsWith('/create-lead') || normalized.endsWith('/api/contact')) {
+    return normalized;
+  }
+
+  return `${normalized}/create-lead`;
+};
+
+const CONTACT_API_URL = resolveContactApiUrl(import.meta.env.VITE_CONTACT_API_URL);
 
 export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
   const [formState, setFormState] = useState({ 
