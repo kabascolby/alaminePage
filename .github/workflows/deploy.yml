@@ -13,11 +13,14 @@ jobs:
   deploy-worker:
     runs-on: ubuntu-latest
     continue-on-error: true
+    outputs:
+      worker_url: ${{ steps.deploy-cf-worker.outputs.deployment-url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Deploy Cloudflare Worker
+        id: deploy-cf-worker
         if: secrets.CLOUDFLARE_API_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
         with:
@@ -59,7 +62,7 @@ jobs:
 
       - name: Build
         env:
-          VITE_CONTACT_API_URL: ${{ secrets.VITE_CONTACT_API_URL }}
+          VITE_CONTACT_API_URL: ${{ needs.deploy-worker.outputs.worker_url || secrets.VITE_CONTACT_API_URL }}
         run: npm run build
 
       - name: Upload artifact
