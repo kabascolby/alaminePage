@@ -5,9 +5,11 @@ compatibility_date = "2026-04-08"
 [observability]
 enabled = true
 
-[env.development]
-vars = { 
-  NOTION_API_KEY = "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",
-  NOTION_DATABASE_ID = "33d93ae44ef6813a9219d6f11604cfcf",
-  NOTION_PAGE_ID = "<notion_page_id>"
-}
+# Secrets (NOTION_API_KEY, NOTION_DATABASE_ID, NOTION_PAGE_ID) must NOT be
+# stored here as vars. Set them as Wrangler secrets instead:
+#
+#   wrangler secret put NOTION_API_KEY
+#   wrangler secret put NOTION_DATABASE_ID
+#
+# Or let the GitHub Actions deploy workflow push them automatically when the
+# NOTION_API_KEY / NOTION_DATABASE_ID repository secrets are configured.

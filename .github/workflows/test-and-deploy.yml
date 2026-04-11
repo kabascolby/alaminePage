@@ -1,9 +1,13 @@
 name: Test and Deploy
 
+# This workflow is superseded by deploy.yml which handles testing, building,
+# and deployment to GitHub Pages in one pipeline while correctly injecting
+# VITE_CONTACT_API_URL.  Keeping a trigger here that never matches any branch
+# preserves the file for reference without causing conflicting deployments.
 on:
   push:
     branches:
-      - main
+      - disabled/test-and-deploy
 
 jobs:
   test:
