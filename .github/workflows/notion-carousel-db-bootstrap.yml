@@ -14,11 +14,12 @@ jobs:
         env:
           NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
           NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
+          NOTION_FALLBACK_PAGE_ID: "33d93ae4-4ef6-8151-81d1-fb904f92c6b9"
           NOTION_VERSION: "2022-06-28"
         run: |
           node <<'NODE'
           const notionApiKey = process.env.NOTION_API_KEY;
-          const notionPageId = process.env.NOTION_PAGE_ID;
+          const notionPageId = process.env.NOTION_PAGE_ID || process.env.NOTION_FALLBACK_PAGE_ID;
           const notionVersion = process.env.NOTION_VERSION || '2022-06-28';
 
           if (!notionApiKey || !notionPageId) {
