@@ -2,6 +2,11 @@ name: Notion Leads Report
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - copilot/setup-notion-api-connection
+    paths:
+      - .github/workflows/notion-leads-report.yml
 
 jobs:
   report:
