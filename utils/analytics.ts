@@ -8,7 +8,7 @@ declare global {
   }
 }
 
-const isBrowser = () => typeof window !== 'undefined' && typeof document !== 'undefined';
+const isBrowser = () => globalThis.window !== undefined && globalThis.document !== undefined;
 
 const ensureScriptOnce = (attribute: string, value: string, factory: () => HTMLScriptElement) => {
   if (!isBrowser()) return;
@@ -25,6 +25,8 @@ const ensureScriptOnce = (attribute: string, value: string, factory: () => HTMLS
 export const initAnalytics = () => {
   if (!isBrowser()) return;
 
+  const browserWindow = globalThis.window;
+
   const measurementId = import.meta.env.VITE_GA4_MEASUREMENT_ID;
   if (measurementId) {
     ensureScriptOnce('data-ga4-id', measurementId, () => {
@@ -34,16 +36,16 @@ export const initAnalytics = () => {
       return script;
     });
 
-    if (!window.dataLayer) {
-      window.dataLayer = [];
+    if (!browserWindow.dataLayer) {
+      browserWindow.dataLayer = [];
     }
 
-    window.gtag = window.gtag || function gtag() {
-      window.dataLayer?.push(arguments);
+    browserWindow.gtag = browserWindow.gtag || function gtag() {
+      browserWindow.dataLayer?.push(arguments);
     };
 
-    window.gtag('js', new Date());
-    window.gtag('config', measurementId, { send_page_view: false });
+    browserWindow.gtag('js', new Date());
+    browserWindow.gtag('config', measurementId, { send_page_view: false });
   }
 
   const hotjarSiteId = import.meta.env.VITE_HOTJAR_SITE_ID;
@@ -70,8 +72,10 @@ export const initAnalytics = () => {
 export const trackEvent = (eventName: string, params: AnalyticsParams = {}) => {
   if (!isBrowser()) return;
 
-  window.gtag?.('event', eventName, params);
-  window.hj?.('event', eventName);
+  const browserWindow = globalThis.window;
+
+  browserWindow.gtag?.('event', eventName, params);
+  browserWindow.hj?.('event', eventName);
 };
 
 export const trackPageView = (pagePath: string, pageTitle: string, language: string) => {
