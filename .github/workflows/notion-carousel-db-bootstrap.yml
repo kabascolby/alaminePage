@@ -1,0 +1,171 @@
+name: Bootstrap Notion Carousel DB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap-carousel-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create and seed CarouselDB in Notion
+        env:
+          NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
+          NOTION_VERSION: "2022-06-28"
+        run: |
+          node <<'NODE'
+          const notionApiKey = process.env.NOTION_API_KEY;
+          const notionPageId = process.env.NOTION_PAGE_ID;
+          const notionVersion = process.env.NOTION_VERSION || '2022-06-28';
+
+          if (!notionApiKey || !notionPageId) {
+            console.error('Missing NOTION_API_KEY or NOTION_PAGE_ID in GitHub secrets.');
+            process.exit(1);
+          }
+
+          const headers = {
+            Authorization: `Bearer ${notionApiKey}`,
+            'Notion-Version': notionVersion,
+            'Content-Type': 'application/json',
+          };
+
+          const seededSlides = [
+            {
+              slideKey: 'hero1',
+              order: 1,
+              link: 'contact',
+              titleEn: 'Innovation Without Borders',
+              subtitleEn: 'Enterprise IT, cloud, and cybersecurity trusted by organizations across California and Africa - with 99.9% uptime guaranteed.',
+              titleFr: "L'Innovation Sans Frontieres",
+              subtitleFr: "IT, cloud et cybersecurite de niveau entreprise - au service des organisations de Californie et d'Afrique, avec 99,9 % de disponibilite garantie.",
+              ctaEn: 'Request My Free Consultation',
+              ctaFr: 'Demander ma consultation gratuite',
+              images: ['/images/cloud-alamine.jpeg'],
+            },
+            {
+              slideKey: 'hero2',
+              order: 2,
+              link: 'contact',
+              titleEn: 'Solar That Pays Back',
+              subtitleEn: 'Cut energy costs up to 40% with turnkey solar and battery storage - from permits to monitoring, we handle everything.',
+              titleFr: 'Le Solaire Qui Rembourse',
+              subtitleFr: "Reduisez vos couts energetiques jusqu'a 40 % grace au solaire et au stockage cle en main - permis, installation et suivi inclus.",
+              ctaEn: 'Request My Free Consultation',
+              ctaFr: 'Demander ma consultation gratuite',
+              images: ['/images/solar-alamine.jpg', '/images/solar-home.jpg', '/images/solar-office.jpg'],
+            },
+            {
+              slideKey: 'hero3',
+              order: 3,
+              link: 'contact',
+              titleEn: 'Workspaces That Perform',
+              subtitleEn: 'Move-in-ready offices and collaboration hubs in Conakry - flexible leases, enterprise-grade connectivity, zero setup hassle.',
+              titleFr: 'Des Bureaux Qui Performent',
+              subtitleFr: "Bureaux prets a l'emploi et espaces collaboratifs a Conakry - baux flexibles, connectivite haut debit, zero tracas.",
+              ctaEn: 'Request My Free Consultation',
+              ctaFr: 'Demander ma consultation gratuite',
+              images: ['/images/coworking-open.jpg', '/images/coworking-meeting.jpg', '/images/coworking-focus.jpg', '/images/coworking-call.jpg'],
+            },
+          ];
+
+          const createDatabaseResponse = await fetch('https://api.notion.com/v1/databases', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              parent: { type: 'page_id', page_id: notionPageId },
+              title: [{ type: 'text', text: { content: 'CarouselDB' } }],
+              properties: {
+                Name: { title: {} },
+                SlideKey: {
+                  select: {
+                    options: [
+                      { name: 'hero1', color: 'blue' },
+                      { name: 'hero2', color: 'green' },
+                      { name: 'hero3', color: 'purple' },
+                    ],
+                  },
+                },
+                Order: { number: { format: 'number' } },
+                Variant: { number: { format: 'number' } },
+                ImageUrl: { url: {} },
+                TitleEN: { rich_text: {} },
+                SubtitleEN: { rich_text: {} },
+                TitleFR: { rich_text: {} },
+                SubtitleFR: { rich_text: {} },
+                CtaEN: { rich_text: {} },
+                CtaFR: { rich_text: {} },
+                Link: {
+                  select: {
+                    options: [
+                      { name: 'home', color: 'gray' },
+                      { name: 'who-we-are', color: 'yellow' },
+                      { name: 'what-we-do', color: 'orange' },
+                      { name: 'contact', color: 'red' },
+                    ],
+                  },
+                },
+                Published: { checkbox: {} },
+              },
+            }),
+          });
+
+          if (!createDatabaseResponse.ok) {
+            const errorText = await createDatabaseResponse.text();
+            throw new Error(`Failed to create CarouselDB: ${errorText}`);
+          }
+
+          const database = await createDatabaseResponse.json();
+          const databaseId = database.id;
+
+          const entries = [];
+          for (const slide of seededSlides) {
+            slide.images.forEach((imageUrl, index) => {
+              entries.push({
+                ...slide,
+                imageUrl,
+                variant: index + 1,
+              });
+            });
+          }
+
+          for (const entry of entries) {
+            const createPageResponse = await fetch('https://api.notion.com/v1/pages', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                parent: { database_id: databaseId },
+                properties: {
+                  Name: {
+                    title: [
+                      { text: { content: `${entry.slideKey.toUpperCase()} Variant ${entry.variant}` } },
+                    ],
+                  },
+                  SlideKey: { select: { name: entry.slideKey } },
+                  Order: { number: entry.order },
+                  Variant: { number: entry.variant },
+                  ImageUrl: { url: entry.imageUrl },
+                  TitleEN: { rich_text: [{ text: { content: entry.titleEn } }] },
+                  SubtitleEN: { rich_text: [{ text: { content: entry.subtitleEn } }] },
+                  TitleFR: { rich_text: [{ text: { content: entry.titleFr } }] },
+                  SubtitleFR: { rich_text: [{ text: { content: entry.subtitleFr } }] },
+                  CtaEN: { rich_text: [{ text: { content: entry.ctaEn } }] },
+                  CtaFR: { rich_text: [{ text: { content: entry.ctaFr } }] },
+                  Link: { select: { name: entry.link } },
+                  Published: { checkbox: true },
+                },
+              }),
+            });
+
+            if (!createPageResponse.ok) {
+              const pageError = await createPageResponse.text();
+              throw new Error(`Failed to seed carousel item: ${pageError}`);
+            }
+          }
+
+          console.log('CarouselDB created and seeded successfully.');
+          console.log(`Database ID: ${databaseId}`);
+          console.log('Set this value in GitHub secret NOTION_CAROUSEL_DB_ID.');
+          NODE

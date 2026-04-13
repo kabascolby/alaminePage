@@ -8,4 +8,5 @@ enabled = true
 [env.development.vars]
 NOTION_API_KEY = "<notion_api_key>"
 NOTION_DATABASE_ID = "33d93ae44ef6813a9219d6f11604cfcf"
+NOTION_CAROUSEL_DB_ID = "<notion_carousel_db_id>"
 NOTION_PAGE_ID = "<notion_page_id>"
