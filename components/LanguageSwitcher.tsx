@@ -35,7 +35,8 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ currentLang,
       </button>
       <button
         type="button"
-        aria-pressed={currentLang === Language.EN ? 'true' : 'false'}
+        onClick={() => onToggle(Language.FR)}
+        aria-pressed={currentLang === Language.FR ? 'true' : 'false'}
         className={`px-3 py-2 min-h-[36px] min-w-[36px] rounded-full text-xs font-bold transition-all ${
           currentLang === Language.FR ? activeClass : inactiveClass
         }`}
