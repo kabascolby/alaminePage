@@ -41,6 +41,8 @@ View your app in AI Studio: https://ai.studio/apps/drive/1SWietpKQiNiEyRSiwXiuP8
 
 The contact form submits to `VITE_CONTACT_API_URL` when provided, otherwise `/api/contact`.
 
+In production builds, `VITE_CONTACT_API_URL` is required. The app will throw during initialization if it is missing, and the GitHub Actions workflow fails the build if no Worker/API URL can be resolved.
+
 - The route runs server-side through Vite middleware.
 - Your Notion API key is read from server environment variables, not shipped to the browser.
 - Each successful submission creates a new row in your Notion database.

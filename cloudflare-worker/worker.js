@@ -1,5 +1,88 @@
+import logger from './logger.js';
+
 const getPlainText = (richText = []) => {
   return richText.map((segment) => segment?.plain_text || '').join('').trim();
+};
+
+const CONTACT_LIMITS = {
+  nameMax: 200,
+  emailMax: 200,
+  phoneMax: 50,
+  subjectMax: 200,
+  messageMax: 1900,
+  langMax: 10,
+};
+
+const isRecord = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+
+const normalizeString = (value, maxLength) => String(value ?? '').trim().slice(0, maxLength);
+
+const normalizeContactPayload = (raw) => {
+  const record = isRecord(raw) ? raw : {};
+  const rawLang = normalizeString(record.lang, CONTACT_LIMITS.langMax).toLowerCase();
+  const lang = rawLang === 'fr' ? 'fr' : 'en';
+
+  return {
+    name: normalizeString(record.name, CONTACT_LIMITS.nameMax),
+    email: normalizeString(record.email, CONTACT_LIMITS.emailMax).toLowerCase(),
+    phone: normalizeString(record.phone, CONTACT_LIMITS.phoneMax),
+    subject: normalizeString(record.subject, CONTACT_LIMITS.subjectMax),
+    message: normalizeString(record.message, CONTACT_LIMITS.messageMax),
+    lang,
+  };
+};
+
+const validateEmail = (email) => {
+  const normalized = String(email).trim().toLowerCase();
+  const atIndex = normalized.indexOf('@');
+
+  if (atIndex <= 0 || atIndex !== normalized.lastIndexOf('@')) {
+    return false;
+  }
+
+  const localPart = normalized.slice(0, atIndex);
+  const domainPart = normalized.slice(atIndex + 1);
+
+  return (
+    localPart.length > 0 &&
+    domainPart.length >= 3 &&
+    !normalized.includes(' ') &&
+    domainPart.includes('.') &&
+    !domainPart.startsWith('.') &&
+    !domainPart.endsWith('.')
+  );
+};
+
+const validatePhone = (phone) => {
+  const trimmed = String(phone).trim();
+
+  if (!trimmed) {
+    return true;
+  }
+
+  const digitsOnly = [...trimmed].filter((character) => character >= '0' && character <= '9').join('');
+
+  if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+    return false;
+  }
+
+  return [...trimmed].every((character) => {
+    return (character >= '0' && character <= '9') || ['+', '-', ' ', '(', ')', '.'].includes(character);
+  });
+};
+
+const validateName = (name) => String(name).trim().length >= 2;
+
+const validateMessage = (message) => String(message).trim().length >= 10;
+
+const validateContactPayload = (payload) => {
+  if (!validateName(payload.name)) return 'Invalid name.';
+  if (!validateEmail(payload.email)) return 'Invalid email.';
+  if (!String(payload.subject || '').trim()) return 'Subject is required.';
+  if (!validateMessage(payload.message)) return 'Invalid message.';
+  if (!validatePhone(payload.phone)) return 'Invalid phone.';
+  if (payload.lang !== 'en' && payload.lang !== 'fr') return 'Invalid language.';
+  return null;
 };
 
 const readCarouselEntry = (page) => {
@@ -90,17 +173,20 @@ const handleCarouselContent = async ({ env, notionToken, notionVersion, corsHead
 };
 
 const handleCreateLead = async ({ payload, notionDatabaseId, notionToken, notionVersion, corsHeaders }) => {
-  const {
-    name = '',
-    email = '',
-    phone = '',
-    subject = '',
-    message = '',
-    lang = 'en',
-  } = payload;
+  const normalizedPayload = normalizeContactPayload(payload);
+  const validationError = validateContactPayload(normalizedPayload);
+  const { name, email, phone, subject, message, lang } = normalizedPayload;
 
   if (!notionDatabaseId) {
     return jsonResponse({ error: 'NOTION_DATABASE_ID is required for creating leads.' }, 503, corsHeaders);
+  }
+
+  if (validationError) {
+    logger.log('Rejected invalid lead payload', {
+      route: 'create-lead',
+      reason: validationError,
+    });
+    return jsonResponse({ error: 'Invalid request payload.', details: validationError }, 400, corsHeaders);
   }
 
   const createBody = {
@@ -164,6 +250,7 @@ const handleCreateLead = async ({ payload, notionDatabaseId, notionToken, notion
 
   if (!notionResponse.ok) {
     const notionError = await notionResponse.text();
+    logger.error('Notion lead creation failed', { route: 'create-lead', status: notionResponse.status });
     return jsonResponse(
       {
         route: 'create-lead',
@@ -175,6 +262,7 @@ const handleCreateLead = async ({ payload, notionDatabaseId, notionToken, notion
     );
   }
 
+  logger.log('Lead created successfully', { route: 'create-lead' });
   return jsonResponse({ route: 'create-lead', success: true }, 200, corsHeaders);
 };
 
@@ -267,7 +355,13 @@ export default {
         return jsonResponse({ error: 'Method not allowed' }, 405, corsHeaders);
       }
 
-      const payload = await request.json();
+      let payload;
+      try {
+        payload = await request.json();
+      } catch (error) {
+        logger.log('Invalid JSON payload', { route, method: request.method });
+        return jsonResponse({ error: 'Invalid JSON payload.' }, 400, corsHeaders);
+      }
 
       if (!notionToken) {
         return jsonResponse({ error: 'Missing NOTION_API_KEY in environment.' }, 503, corsHeaders);
@@ -275,6 +369,7 @@ export default {
 
       return handlePostRoute({ route, payload, notionDatabaseId, notionToken, notionVersion, corsHeaders });
     } catch (error) {
+      logger.error(error, { route: 'catch' });
       return new Response(
         JSON.stringify({ route: 'catch', error: 'Internal error', details: String(error) }),
         { status: 500, headers: corsHeaders }

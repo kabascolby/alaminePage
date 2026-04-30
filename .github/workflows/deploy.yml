@@ -103,9 +103,8 @@ jobs:
             echo "api_url=$API_URL_VAR" >> "$GITHUB_OUTPUT"
             echo "Using API URL from GitHub variable VITE_CONTACT_API_URL"
           else
-            FALLBACK_URL="https://formsubmit.co/ajax/contact@aalamine.com"
-            echo "api_url=$FALLBACK_URL" >> "$GITHUB_OUTPUT"
-            echo "No Worker/API URL configured. Temporary fallback to FormSubmit: $FALLBACK_URL"
+            echo "No Worker/API URL configured. Set VITE_CONTACT_API_URL (secret or variable) or configure Cloudflare deployment secrets." >&2
+            exit 1
           fi
 
       - name: Setup Node
@@ -122,7 +121,7 @@ jobs:
 
       - name: Build
         env:
-          VITE_CONTACT_API_URL: ${{ needs.deploy-worker.outputs.worker_url || secrets.VITE_CONTACT_API_URL }}
+          VITE_CONTACT_API_URL: ${{ steps.resolve_api_url.outputs.api_url }}
         run: npm run build
 
       - name: Upload artifact

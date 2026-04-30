@@ -153,9 +153,9 @@ This document summarizes all improvements made to increase customer acquisition 
    ```
 
 2. **Email Service Integration** (2-3 days)
-   - Connect FormSubmit.co to Mailchimp/ConvertKit
-   - Set up automated welcome emails
-   - Create 3-email nurture sequence
+  - Connect Notion leads to your email tool (Mailchimp/ConvertKit/Zapier)
+  - Set up automated welcome emails
+  - Create 3-email nurture sequence
 
 3. **Live Chat** (1 day)
    - Add Intercom or Drift widget

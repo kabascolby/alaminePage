@@ -2,15 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { Client } from '@notionhq/client';
 import type { IncomingMessage } from 'node:http';
-
-type ContactPayload = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  subject?: string;
-  message?: string;
-  lang?: string;
-};
+import { normalizeContactPayload, validateContactPayload } from './utils/validation';
 
 const readJsonBody = async <T>(req: IncomingMessage): Promise<T> => {
   const chunks: Uint8Array[] = [];
@@ -51,16 +43,19 @@ const notionLeadApiPlugin = (env: NotionEnv) => ({
           return;
         }
 
-        const payload = await readJsonBody<ContactPayload>(req);
-        const { name = '', email = '', phone = '', subject = '', message = '', lang = 'en' } = payload;
+        const rawPayload = await readJsonBody<unknown>(req);
+        const payload = normalizeContactPayload(rawPayload);
+        const validationError = validateContactPayload(payload);
         const submittedAtIso = new Date().toISOString();
 
-        if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+        if (validationError) {
           res.statusCode = 400;
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ error: 'Invalid request payload.' }));
+          res.end(JSON.stringify({ error: 'Invalid request payload.', details: validationError }));
           return;
         }
+
+        const { name, email, phone, subject, message, lang } = payload;
 
         const notion = new Client({ auth: notionToken });
 
@@ -146,16 +141,19 @@ const notionLeadApiPlugin = (env: NotionEnv) => ({
           return;
         }
 
-        const payload = await readJsonBody<ContactPayload>(req);
-        const { name = '', email = '', phone = '', subject = '', message = '', lang = 'en' } = payload;
+        const rawPayload = await readJsonBody<unknown>(req);
+        const payload = normalizeContactPayload(rawPayload);
+        const validationError = validateContactPayload(payload);
         const submittedAtIso = new Date().toISOString();
 
-        if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+        if (validationError) {
           res.statusCode = 400;
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ error: 'Invalid request payload.' }));
+          res.end(JSON.stringify({ error: 'Invalid request payload.', details: validationError }));
           return;
         }
+
+        const { name, email, phone, subject, message, lang } = payload;
 
         const notion = new Client({ auth: notionToken });
 

@@ -6,7 +6,7 @@ compatibility_date = "2026-04-08"
 enabled = true
 
 [env.development.vars]
-NOTION_API_KEY = "<notion_api_key>"
-NOTION_DATABASE_ID = "33d93ae44ef6813a9219d6f11604cfcf"
-NOTION_CAROUSEL_DB_ID = "<notion_carousel_db_id>"
-NOTION_PAGE_ID = "<notion_page_id>"
+NOTION_API_KEY = ""
+NOTION_DATABASE_ID = ""
+NOTION_CAROUSEL_DB_ID = ""
+NOTION_PAGE_ID = ""

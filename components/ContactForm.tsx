@@ -3,7 +3,7 @@ import { Language } from '../types';
 import { TEXTS } from '../constants';
 import { Button } from './Button';
 import { trackEvent } from '../utils/analytics';
-import { validateEmail, validateMessage, validateName, validatePhone } from '../utils/validation';
+import { CONTACT_LIMITS, validateEmail, validateMessage, validateName, validatePhone } from '../utils/validation';
 
 interface ContactFormProps {
   lang: Language;
@@ -14,8 +14,12 @@ const resolveContactApiUrl = (rawUrl?: string) => {
     return '/api/contact';
   }
 
+  if (import.meta.env.DEV) {
+    return rawUrl?.trim() ? rawUrl.trim() : '/api/contact';
+  }
+
   if (!rawUrl?.trim()) {
-    return '/api/contact';
+    throw new Error('Missing VITE_CONTACT_API_URL in production build.');
   }
 
   const trimmed = rawUrl.trim();
@@ -97,11 +101,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             'Accept': 'application/json'
         },
         body: JSON.stringify({
-            name: formState.name,
-            email: formState.email,
-            phone: formState.phone || 'Not provided',
-            subject: formState.subject,
-            message: formState.message,
+            name: formState.name.trim(),
+            email: formState.email.trim(),
+            phone: formState.phone.trim(),
+            subject: formState.subject.trim(),
+            message: formState.message.trim(),
             lang,
         })
       });
@@ -168,7 +172,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             id="contact-name"
             type="text" 
             value={formState.name}
-            maxLength={100}
+            maxLength={CONTACT_LIMITS.nameMax}
             onChange={e => setFormState({...formState, name: e.target.value})}
             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="John Doe"
@@ -180,7 +184,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             id="contact-email"
             type="email" 
             value={formState.email}
-            maxLength={150}
+            maxLength={CONTACT_LIMITS.emailMax}
             onChange={e => setFormState({...formState, email: e.target.value})}
             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder="john@example.com"
@@ -195,7 +199,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
             id="contact-phone"
             type="tel" 
             value={formState.phone}
-            maxLength={25}
+            maxLength={CONTACT_LIMITS.phoneMax}
             onChange={e => setFormState({...formState, phone: e.target.value})}
             className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base" 
             placeholder={TEXTS[lang]['contact.form.phone.placeholder']}
@@ -233,7 +237,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ lang }) => {
         <textarea 
           id="contact-message"
           rows={4} 
-          maxLength={2500}
+          maxLength={CONTACT_LIMITS.messageMax}
           value={formState.message}
           onChange={e => setFormState({...formState, message: e.target.value})}
           className="w-full p-3 md:p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:border-energy-500 focus:ring-1 focus:ring-energy-500 outline-none transition-all placeholder:text-slate-400 text-base"

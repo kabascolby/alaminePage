@@ -76,14 +76,30 @@ describe('ContactForm Component', () => {
 
     // Verify API Call
     await waitFor(() => {
-        expect(mockFetch).toHaveBeenCalledWith(
-        "/api/contact",
-            expect.objectContaining({
-                method: "POST",
-                body: expect.stringContaining("Alice User")
-            })
-        );
+      expect(mockFetch).toHaveBeenCalled();
     });
+
+    const [calledUrl, calledOptions] = mockFetch.mock.calls[0];
+    expect(calledUrl).toBe('/api/contact');
+    expect(calledOptions?.method).toBe('POST');
+    expect(calledOptions?.headers).toEqual(
+      expect.objectContaining({
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      })
+    );
+
+    const parsedBody = JSON.parse(String(calledOptions?.body || ''));
+    expect(parsedBody).toEqual(
+      expect.objectContaining({
+        name: 'Alice User',
+        email: 'alice@test.com',
+        phone: '',
+        subject: 'IT',
+        message: 'I need cloud services for my startup.',
+        lang: 'en',
+      })
+    );
 
     // Verify Success Message
     expect(await screen.findByText("Message Sent!")).toBeInTheDocument();
